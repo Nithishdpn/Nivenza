@@ -22,7 +22,6 @@
   - Hero CTA → Contact page
   - Company section → Company page
   - Services section → Get Started page
-  - IT Staffing → Case Study page
 - **Impact**: Better site structure, improved crawlability, reduced bounce rate
 
 #### **3. Performance Headers - ENHANCED ✅**
