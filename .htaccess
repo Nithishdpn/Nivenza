@@ -4,6 +4,10 @@
 # Enable URL rewriting
 RewriteEngine On
 
+# 301 Redirect www to non-www
+RewriteCond %{HTTP_HOST} ^www\.pjntech\.com$ [NC]
+RewriteRule ^(.*)$ https://pjntech.com/$1 [L,R=301]
+
 # Handle specific pages first
 RewriteRule ^Contact/?$ Contact.html [L]
 RewriteRule ^Company/?$ Company.html [L]
