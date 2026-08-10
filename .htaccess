@@ -24,6 +24,43 @@ RewriteRule ^marketing/content/?$ "marketing servies/content-marketing.html" [L]
 RewriteRule ^marketing/email/?$ "marketing servies/email-marketing.html" [L]
 RewriteRule ^marketing/performance/?$ "marketing servies/performance-database-marketing.html" [L]
 
+# Technology services pages
+RewriteRule ^technology/mobile-app-development/?$ "technology services/mobile-app-development.html" [L]
+RewriteRule ^technology/ai-solutions-development/?$ "technology services/ai-solutions-development.html" [L]
+RewriteRule ^technology/custom-software-development/?$ "technology services/custom-software-development.html" [L]
+RewriteRule ^technology/data-engineering/?$ "technology services/data-engineering.html" [L]
+RewriteRule ^technology/graphic-designing/?$ "technology services/graphic-designing.html" [L]
+RewriteRule ^technology/software-engineering/?$ "technology services/software-engineering.html" [L]
+
+# Redirect raw HTML URLs to clean URLs
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/mobile-marketing\.html [NC]
+RewriteRule ^ marketing/mobile [R=301,L]
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/ppc-advertising\.html [NC]
+RewriteRule ^ marketing/ppc [R=301,L]
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/social-media-marketing\.html [NC]
+RewriteRule ^ marketing/social-media [R=301,L]
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/seo-services\.html [NC]
+RewriteRule ^ marketing/seo [R=301,L]
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/content-marketing\.html [NC]
+RewriteRule ^ marketing/content [R=301,L]
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/email-marketing\.html [NC]
+RewriteRule ^ marketing/email [R=301,L]
+RewriteCond %{THE_REQUEST} \s/marketing\s*servies/performance-database-marketing\.html [NC]
+RewriteRule ^ marketing/performance [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/technology\s*services/mobile-app-development\.html [NC]
+RewriteRule ^ technology/mobile-app-development [R=301,L]
+RewriteCond %{THE_REQUEST} \s/technology\s*services/ai-solutions-development\.html [NC]
+RewriteRule ^ technology/ai-solutions-development [R=301,L]
+RewriteCond %{THE_REQUEST} \s/technology\s*services/custom-software-development\.html [NC]
+RewriteRule ^ technology/custom-software-development [R=301,L]
+RewriteCond %{THE_REQUEST} \s/technology\s*services/data-engineering\.html [NC]
+RewriteRule ^ technology/data-engineering [R=301,L]
+RewriteCond %{THE_REQUEST} \s/technology\s*services/graphic-designing\.html [NC]
+RewriteRule ^ technology/graphic-designing [R=301,L]
+RewriteCond %{THE_REQUEST} \s/technology\s*services/software-engineering\.html [NC]
+RewriteRule ^ technology/software-engineering [R=301,L]
+
 # General rule for any other .html files
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f

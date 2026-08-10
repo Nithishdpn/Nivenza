@@ -25,7 +25,10 @@ Disallow: /tests/
 
 # Allow all assets
 Allow: /assets/
-Allow: /marketing%20servies/
+Allow: /marketing/
+Allow: /marketing servies/
+Allow: /technology/
+Allow: /technology services/
 
 # Allow all main pages
 Allow: /index.html

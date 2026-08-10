@@ -56,43 +56,43 @@
 
   <!-- Marketing Services Pages -->
   <url>
-    <loc>https://pjntech.com/marketing%20servies/seo-services</loc>
+    <loc>https://pjntech.com/marketing/seo</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/marketing%20servies/social-media-marketing</loc>
+    <loc>https://pjntech.com/marketing/social-media</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/marketing%20servies/ppc-advertising</loc>
+    <loc>https://pjntech.com/marketing/ppc</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/marketing%20servies/content-marketing</loc>
+    <loc>https://pjntech.com/marketing/content</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/marketing%20servies/email-marketing</loc>
+    <loc>https://pjntech.com/marketing/email</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/marketing%20servies/mobile-marketing</loc>
+    <loc>https://pjntech.com/marketing/mobile</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/marketing%20servies/performance-database-marketing</loc>
+    <loc>https://pjntech.com/marketing/performance</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -100,40 +100,41 @@
 
   <!-- Technology Services Pages -->
   <url>
-    <loc>https://pjntech.com/technology%20services/software-engineering</loc>
+    <loc>https://pjntech.com/technology/software-engineering</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/technology%20services/mobile-app-development</loc>
+    <loc>https://pjntech.com/technology/mobile-app-development</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/technology%20services/custom-software-development</loc>
+    <loc>https://pjntech.com/technology/custom-software-development</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/technology%20services/ai-solutions-development</loc>
+    <loc>https://pjntech.com/technology/ai-solutions-development</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/technology%20services/data-engineering</loc>
+    <loc>https://pjntech.com/technology/data-engineering</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pjntech.com/technology%20services/graphic-designing</loc>
+    <loc>https://pjntech.com/technology/graphic-designing</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+
 
 </urlset>
