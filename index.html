@@ -1403,6 +1403,27 @@
     }
   }
   </script>
+  <script>
+    // Local dev router fallback to support static preview servers without clean URL rewrites
+    document.addEventListener('DOMContentLoaded', () => {
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:') {
+        document.querySelectorAll('a[href]').forEach(link => {
+          const href = link.getAttribute('href');
+          if (href && !href.startsWith('http') && !href.startsWith('https') && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:')) {
+            const parts = href.split('#');
+            const pathQuery = parts[0].split('?');
+            let path = pathQuery[0];
+            const query = pathQuery[1] ? '?' + pathQuery[1] : '';
+            const hash = parts[1] ? '#' + parts[1] : '';
+
+            if (path && path !== '/' && !path.endsWith('.html') && !path.endsWith('/')) {
+              link.setAttribute('href', path + '.html' + query + hash);
+            }
+          }
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>

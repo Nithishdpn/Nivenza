@@ -31,55 +31,55 @@
     },
     {
       "source": "/marketing/mobile",
-      "destination": "/marketing servies/mobile-marketing.html"
+      "destination": "/marketing/mobile.html"
     },
     {
       "source": "/marketing/ppc",
-      "destination": "/marketing servies/ppc-advertising.html"
+      "destination": "/marketing/ppc.html"
     },
     {
       "source": "/marketing/social-media",
-      "destination": "/marketing servies/social-media-marketing.html"
+      "destination": "/marketing/social-media.html"
     },
     {
       "source": "/marketing/seo",
-      "destination": "/marketing servies/seo-services.html"
+      "destination": "/marketing/seo.html"
     },
     {
       "source": "/marketing/content",
-      "destination": "/marketing servies/content-marketing.html"
+      "destination": "/marketing/content.html"
     },
     {
       "source": "/marketing/email",
-      "destination": "/marketing servies/email-marketing.html"
+      "destination": "/marketing/email.html"
     },
     {
       "source": "/marketing/performance",
-      "destination": "/marketing servies/performance-database-marketing.html"
+      "destination": "/marketing/performance.html"
     },
     {
       "source": "/technology/mobile-app-development",
-      "destination": "/technology services/mobile-app-development.html"
+      "destination": "/technology/mobile-app-development.html"
     },
     {
       "source": "/technology/ai-solutions-development",
-      "destination": "/technology services/ai-solutions-development.html"
+      "destination": "/technology/ai-solutions-development.html"
     },
     {
       "source": "/technology/custom-software-development",
-      "destination": "/technology services/custom-software-development.html"
+      "destination": "/technology/custom-software-development.html"
     },
     {
       "source": "/technology/data-engineering",
-      "destination": "/technology services/data-engineering.html"
+      "destination": "/technology/data-engineering.html"
     },
     {
       "source": "/technology/graphic-designing",
-      "destination": "/technology services/graphic-designing.html"
+      "destination": "/technology/graphic-designing.html"
     },
     {
       "source": "/technology/software-engineering",
-      "destination": "/technology services/software-engineering.html"
+      "destination": "/technology/software-engineering.html"
     }
   ],
   "redirects": [
@@ -130,67 +130,67 @@
       "permanent": true
     },
     {
-      "source": "/marketing servies/mobile-marketing.html",
+      "source": "/marketing/mobile.html",
       "destination": "/marketing/mobile",
       "permanent": true
     },
     {
-      "source": "/marketing servies/ppc-advertising.html",
+      "source": "/marketing/ppc.html",
       "destination": "/marketing/ppc",
       "permanent": true
     },
     {
-      "source": "/marketing servies/social-media-marketing.html",
+      "source": "/marketing/social-media.html",
       "destination": "/marketing/social-media",
       "permanent": true
     },
     {
-      "source": "/marketing servies/seo-services.html",
+      "source": "/marketing/seo.html",
       "destination": "/marketing/seo",
       "permanent": true
     },
     {
-      "source": "/marketing servies/content-marketing.html",
+      "source": "/marketing/content.html",
       "destination": "/marketing/content",
       "permanent": true
     },
     {
-      "source": "/marketing servies/email-marketing.html",
+      "source": "/marketing/email.html",
       "destination": "/marketing/email",
       "permanent": true
     },
     {
-      "source": "/marketing servies/performance-database-marketing.html",
+      "source": "/marketing/performance.html",
       "destination": "/marketing/performance",
       "permanent": true
     },
     {
-      "source": "/technology services/mobile-app-development.html",
+      "source": "/technology/mobile-app-development.html",
       "destination": "/technology/mobile-app-development",
       "permanent": true
     },
     {
-      "source": "/technology services/ai-solutions-development.html",
+      "source": "/technology/ai-solutions-development.html",
       "destination": "/technology/ai-solutions-development",
       "permanent": true
     },
     {
-      "source": "/technology services/custom-software-development.html",
+      "source": "/technology/custom-software-development.html",
       "destination": "/technology/custom-software-development",
       "permanent": true
     },
     {
-      "source": "/technology services/data-engineering.html",
+      "source": "/technology/data-engineering.html",
       "destination": "/technology/data-engineering",
       "permanent": true
     },
     {
-      "source": "/technology services/graphic-designing.html",
+      "source": "/technology/graphic-designing.html",
       "destination": "/technology/graphic-designing",
       "permanent": true
     },
     {
-      "source": "/technology services/software-engineering.html",
+      "source": "/technology/software-engineering.html",
       "destination": "/technology/software-engineering",
       "permanent": true
     }
