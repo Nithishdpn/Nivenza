@@ -1,0 +1,163 @@
+@keyframes partner-hex-orbit {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+.partner-hex-petal,
+.partner-hex-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+
+.partner-hex-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.partner-hex-cell:hover,
+.partner-hex-cell:focus-visible {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 18px rgba(124, 58, 237, 0.42));
+}
+
+.dark .partner-hex-cell:hover,
+.dark .partner-hex-cell:focus-visible {
+  filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.55));
+}
+
+.partner-hex-hub-cell {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.partner-hex-hub-cell:hover,
+.partner-hex-hub-cell:focus-visible {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 28px rgba(124, 58, 237, 0.52));
+}
+
+.partner-hex-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.partner-hex-fill {
+  fill: rgba(255, 255, 255, 0.96);
+  transition: fill 220ms ease;
+}
+
+.dark .partner-hex-fill {
+  fill: #121216;
+}
+
+.partner-hex-cell:hover .partner-hex-fill,
+.partner-hex-cell:focus-visible .partner-hex-fill {
+  fill: #ffffff;
+}
+
+.dark .partner-hex-cell:hover .partner-hex-fill,
+.dark .partner-hex-cell:focus-visible .partner-hex-fill {
+  fill: #17171d;
+}
+
+.partner-hex-base-stroke {
+  fill: none;
+  stroke: rgba(139, 92, 246, 0.16);
+  stroke-width: 1.4;
+  transition: stroke 220ms ease;
+}
+
+.dark .partner-hex-base-stroke {
+  stroke: rgba(255, 255, 255, 0.09);
+}
+
+.partner-hex-hub-fill {
+  fill: #0b0b0e;
+}
+
+.partner-hex-hub-stroke {
+  fill: none;
+  stroke: rgba(167, 139, 250, 0.28);
+  stroke-width: 1.6;
+}
+
+.partner-hex-glow-halo {
+  fill: none;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 32 68;
+  opacity: 0;
+  filter: blur(3px);
+  transition: opacity 220ms ease;
+}
+
+.partner-hex-glow-ring {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 32 68;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.partner-hex-cell:hover .partner-hex-glow-halo,
+.partner-hex-cell:focus-visible .partner-hex-glow-halo,
+.partner-hex-hub-cell:hover .partner-hex-glow-halo,
+.partner-hex-hub-cell:focus-visible .partner-hex-glow-halo {
+  opacity: 0.72;
+  animation: partner-hex-orbit 1.9s linear infinite;
+}
+
+.partner-hex-cell:hover .partner-hex-glow-ring,
+.partner-hex-cell:focus-visible .partner-hex-glow-ring,
+.partner-hex-hub-cell:hover .partner-hex-glow-ring,
+.partner-hex-hub-cell:focus-visible .partner-hex-glow-ring {
+  opacity: 1;
+  animation: partner-hex-orbit 1.9s linear infinite;
+}
+
+.partner-hex-cell:hover,
+.partner-hex-cell:focus-visible {
+  outline: none;
+}
+
+.partner-hex-petal:hover,
+.partner-hex-petal:focus-within {
+  z-index: 35 !important;
+}
+
+.partner-hex-hub:hover,
+.partner-hex-hub:focus-within {
+  z-index: 35 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-hex-cell:hover .partner-hex-glow-halo,
+  .partner-hex-cell:focus-visible .partner-hex-glow-halo,
+  .partner-hex-cell:hover .partner-hex-glow-ring,
+  .partner-hex-cell:focus-visible .partner-hex-glow-ring,
+  .partner-hex-hub-cell:hover .partner-hex-glow-halo,
+  .partner-hex-hub-cell:hover .partner-hex-glow-ring {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.9;
+  }
+}

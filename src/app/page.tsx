@@ -8,7 +8,7 @@ import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HeroDotGridBackground } from "@/components/home/HeroDotGridBackground";
 import { HeroTypingEffect } from "@/components/home/HeroTypingEffect";
-import { PartnerMarquee } from "@/components/home/PartnerMarquee";
+import { PartnerHexagonCluster } from "@/components/home/PartnerHexagonCluster";
 import { LazyTechGlobe } from "@/components/home/LazyTechGlobe";
 import { HomeSpotlightCard } from "@/components/home/HomeSpotlightCard";
 import { ScrollPillarsGrid } from "@/components/home/ScrollPillarsGrid";
@@ -199,34 +199,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Partners Section — continuous flow from hero, no horizontal divider */}
-      <section id="partners" className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              Trusted Ecosystem
-            </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-              Our Partners
-            </h2>
-          </div>
-          <PartnerMarquee />
-        </div>
-      </section>
-
-      {/* Shaping Tomorrow's Technology — dotted ReactBits stage + sticky borderless globe + Execution-style cards */}
-      <section
-        id="pjntech-tech"
-        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
+      {/* Unified Full-Screen Dotted Canvas: Partners -> Shaping Tomorrow's Technology -> Services intro */}
+      <div
+        data-dotted-ecosystem-band
+        className="relative w-full overflow-x-clip"
       >
-        <div className="reactbits-dot-surface relative overflow-hidden rounded-[22px] border border-purple-200/60 bg-white/55 p-6 sm:p-10 lg:p-12 shadow-inner dark:border-transparent dark:bg-[#0b0b0c] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075)]">
-          {/* Soft radial vignette keeping edges blended */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_50%,transparent_45%,rgba(250,248,255,0.8)_100%)] dark:bg-[radial-gradient(ellipse_85%_85%_at_50%_50%,transparent_45%,rgba(11,11,12,0.88)_100%)]"
-          />
+        <div
+          data-dotted-canvas
+          aria-hidden="true"
+          className="reactbits-dot-surface pointer-events-none absolute inset-0"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, black 4%, black 85%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, black 4%, black 85%, transparent 100%)",
+          }}
+        />
 
-          <div className="relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* Partners Section — Scroll-driven hexagonal flower cluster */}
+        <section id="partners" className="relative z-10 py-14 sm:py-20">
+          <div className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
+                Trusted Ecosystem
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-[-0.035em] leading-[1.08] text-slate-950 dark:text-[#fafafa]">
+                Technologies &amp; Partners
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[#a4a4ab]">
+                Enterprise engineering platforms and global technology partners
+                powering our client solutions.
+              </p>
+            </div>
+            <PartnerHexagonCluster />
+          </div>
+        </section>
+
+        {/* Shaping Tomorrow's Technology — Open borderless dotted stage */}
+        <section
+          id="pjntech-tech"
+          className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20"
+        >
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-8">
               <ScrollSectionReveal>
                 <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
@@ -276,40 +290,46 @@ export default function HomePage() {
               <LazyTechGlobe />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Services Section — ReactBits bento card wall with scroll-driven entrance */}
+        {/* Services Header — Dotted field continues through intro copy and fades cleanly out below */}
+        <section
+          id="services"
+          className="relative z-10 scroll-mt-24 mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24"
+        >
+          <ScrollSectionReveal className="text-center max-w-2xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
+              Capabilities
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
+              Services Built to Scale
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
+              End-to-end engineering and growth systems under one roof.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+              <Link
+                href="/work"
+                className="text-blue-600 hover:underline dark:text-blue-400"
+              >
+                View Portfolio →
+              </Link>
+              <Link
+                href="/getstart"
+                className="text-blue-600 hover:underline dark:text-blue-400"
+              >
+                Start a Project →
+              </Link>
+            </div>
+          </ScrollSectionReveal>
+        </section>
+      </div>
+
+      {/* Service Offerings Bento Grid (below faded dotted band) */}
       <section
-        id="services"
-        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
+        aria-label="Service offerings"
+        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-2 pb-14 sm:pt-4 sm:pb-[78px]"
       >
-        <ScrollSectionReveal className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
-            Capabilities
-          </p>
-          <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
-            Services Built to Scale
-          </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
-            End-to-end engineering and growth systems under one roof.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
-            <Link
-              href="/work"
-              className="text-blue-600 hover:underline dark:text-blue-400"
-            >
-              View Portfolio →
-            </Link>
-            <Link
-              href="/getstart"
-              className="text-blue-600 hover:underline dark:text-blue-400"
-            >
-              Start a Project →
-            </Link>
-          </div>
-        </ScrollSectionReveal>
-
         {/* Technology Services */}
         <div id="technology-services" className="scroll-mt-24">
           <div className="flex items-center justify-between gap-4 mb-8">
