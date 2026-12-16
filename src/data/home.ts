@@ -9,36 +9,40 @@ export const HERO_TYPING_SERVICES = [
 ] as const;
 
 export const PARTNER_LOGOS = [
-  { name: "IBM", src: "/assets/companies/ibm.png", alt: "IBM logo" },
-  { name: "Infosys", src: "/assets/companies/Infosys.png", alt: "Infosys logo" },
+  { name: "IBM", src: "/assets/companies/ibm.png", alt: "IBM logo", tone: "color" as const },
+  { name: "Infosys", src: "/assets/companies/Infosys.png", alt: "Infosys logo", tone: "color" as const },
   {
     name: "Cognizant",
     src: "/assets/companies/cognizant.png",
     alt: "Cognizant logo",
+    tone: "dark" as const,
   },
-  { name: "HCL", src: "/assets/companies/hcl.png", alt: "HCL logo" },
-  { name: "Wipro", src: "/assets/companies/wipro.png", alt: "Wipro logo" },
-  { name: "Accenture", src: "/assets/companies/acc.png", alt: "Accenture logo" },
-  { name: "TCS", src: "/assets/companies/tcs.png", alt: "TCS logo" },
+  { name: "HCL", src: "/assets/companies/hcl.png", alt: "HCL logo", tone: "color" as const },
+  { name: "Wipro", src: "/assets/companies/wipro.png", alt: "Wipro logo", tone: "dark" as const },
+  { name: "Accenture", src: "/assets/companies/acc.png", alt: "Accenture logo", tone: "light" as const },
+  { name: "TCS", src: "/assets/companies/tcs.png", alt: "TCS logo", tone: "color" as const },
   {
     name: "Capgemini",
     src: "/assets/companies/capgemini.png",
     alt: "Capgemini logo",
+    tone: "color" as const,
   },
   {
     name: "Tech Mahindra",
     src: "/assets/companies/tech-mahindra.png",
     alt: "Tech Mahindra logo",
+    tone: "dark" as const,
   },
-  { name: "Mphasis", src: "/assets/companies/mphasis.png", alt: "Mphasis logo" },
+  { name: "Mphasis", src: "/assets/companies/mphasis.png", alt: "Mphasis logo", tone: "light" as const },
   {
     name: "Microsoft",
     src: "/assets/companies/Microsoft.png",
     alt: "Microsoft logo",
+    tone: "color" as const,
   },
-  { name: "AWS", src: "/assets/companies/aws.png", alt: "AWS logo" },
-  { name: "HP", src: "/assets/companies/hp.png", alt: "HP logo" },
-  { name: "Hitachi", src: "/assets/companies/hitachi.png", alt: "Hitachi logo" },
+  { name: "AWS", src: "/assets/companies/aws.png", alt: "AWS logo", tone: "dark" as const },
+  { name: "HP", src: "/assets/companies/hp.png", alt: "HP logo", tone: "color" as const },
+  { name: "Hitachi", src: "/assets/companies/hitachi.png", alt: "Hitachi logo", tone: "light" as const },
 ] as const;
 
 export const PILLARS = [
@@ -80,6 +84,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/mobile",
     icon: "smartphone" as const,
     tags: ["ASO", "Mobile Ads", "SMS"],
+    image: "/assets/services/tech-mobile-design.jpg",
+    leftPeek: "/assets/services/mkt-social-email.jpg",
+    rightPeek: "/assets/services/mkt-ppc-perf.jpg",
   },
   {
     title: "PPC Marketing",
@@ -89,6 +96,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/ppc",
     icon: "mouse-pointer" as const,
     tags: ["Google Ads", "Meta Ads", "LinkedIn"],
+    image: "/assets/services/mkt-ppc-perf.jpg",
+    leftPeek: "/assets/services/mkt-seo-content.jpg",
+    rightPeek: "/assets/services/mkt-social-email.jpg",
   },
   {
     title: "Social Media Marketing",
@@ -98,6 +108,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/social-media",
     icon: "megaphone" as const,
     tags: ["LinkedIn", "Instagram", "YouTube"],
+    image: "/assets/services/mkt-social-email.jpg",
+    leftPeek: "/assets/services/tech-mobile-design.jpg",
+    rightPeek: "/assets/services/mkt-seo-content.jpg",
   },
   {
     title: "Search Engine Optimization",
@@ -107,6 +120,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/seo",
     icon: "search" as const,
     tags: ["Technical SEO", "Keywords", "Local SEO"],
+    image: "/assets/services/mkt-seo-content.jpg",
+    leftPeek: "/assets/services/mkt-ppc-perf.jpg",
+    rightPeek: "/assets/services/tech-software.jpg",
   },
   {
     title: "Content Marketing",
@@ -116,6 +132,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/content",
     icon: "file-text" as const,
     tags: ["Strategy", "Blogs", "Video"],
+    image: "/assets/services/mkt-social-email.jpg",
+    leftPeek: "/assets/services/mkt-seo-content.jpg",
+    rightPeek: "/assets/services/tech-mobile-design.jpg",
   },
   {
     title: "Email Marketing",
@@ -125,6 +144,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/email",
     icon: "mail" as const,
     tags: ["Automation", "Segmentation", "A/B Testing"],
+    image: "/assets/services/mkt-social-email.jpg",
+    leftPeek: "/assets/services/mkt-ppc-perf.jpg",
+    rightPeek: "/assets/services/mkt-seo-content.jpg",
   },
   {
     title: "Performance & Database Marketing",
@@ -134,6 +156,9 @@ export const MARKETING_CARDS = [
     href: "/marketing/performance",
     icon: "database" as const,
     tags: ["CDP", "Attribution", "Analytics"],
+    image: "/assets/services/mkt-ppc-perf.jpg",
+    leftPeek: "/assets/services/mkt-seo-content.jpg",
+    rightPeek: "/assets/services/tech-ai-data.jpg",
   },
 ] as const;
 
@@ -146,6 +171,9 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/software-engineering",
     icon: "code" as const,
     tags: ["React / Next.js", "APIs", "Cloud-Native"],
+    image: "/assets/services/tech-software.jpg",
+    leftPeek: "/assets/services/tech-ai-data.jpg",
+    rightPeek: "/assets/services/tech-mobile-design.jpg",
   },
   {
     title: "Custom Software Development",
@@ -155,6 +183,9 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/custom-software-development",
     icon: "settings" as const,
     tags: ["Automation", "Custom CRM", "Platforms"],
+    image: "/assets/services/mkt-social-email.jpg",
+    leftPeek: "/assets/services/tech-software.jpg",
+    rightPeek: "/assets/services/tech-ai-data.jpg",
   },
   {
     title: "Data Engineering",
@@ -164,6 +195,9 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/data-engineering",
     icon: "database" as const,
     tags: ["ETL / ELT", "Warehousing", "Streaming"],
+    image: "/assets/services/mkt-seo-content.jpg",
+    leftPeek: "/assets/services/tech-ai-data.jpg",
+    rightPeek: "/assets/services/tech-software.jpg",
   },
   {
     title: "Graphic Designing",
@@ -173,6 +207,9 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/graphic-designing",
     icon: "palette" as const,
     tags: ["Brand Identity", "UI/UX", "Motion"],
+    image: "/assets/services/tech-mobile-design.jpg",
+    leftPeek: "/assets/services/tech-ai-data.jpg",
+    rightPeek: "/assets/services/tech-software.jpg",
   },
   {
     title: "Mobile App Development",
@@ -182,6 +219,9 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/mobile-app-development",
     icon: "smartphone" as const,
     tags: ["iOS & Android", "React Native", "Flutter"],
+    image: "/assets/services/tech-mobile-design.jpg",
+    leftPeek: "/assets/services/tech-software.jpg",
+    rightPeek: "/assets/services/mkt-social-email.jpg",
   },
   {
     title: "AI Solutions & Development",
@@ -191,6 +231,9 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/ai-solutions-development",
     icon: "brain" as const,
     tags: ["ML Models", "AI Chatbots", "NLP"],
+    image: "/assets/services/tech-ai-data.jpg",
+    leftPeek: "/assets/services/tech-software.jpg",
+    rightPeek: "/assets/services/mkt-seo-content.jpg",
   },
 ] as const;
 

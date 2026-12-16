@@ -1,25 +1,33 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { triggerSuccessHaptic } from "@/lib/utils/haptics";
 
 interface ContactFormProps {
   mode?: "contact" | "getstart" | "careers";
   heading?: string;
   submitLabel?: string;
+  selectedPosition?: string;
+  positionOptions?: string[];
 }
 
 export function ContactForm({
   mode = "contact",
   heading = "We Are Happy to Help You!",
   submitLabel = "Send Enquiry",
+  selectedPosition = "",
+  positionOptions = [],
 }: ContactFormProps) {
   const router = useRouter();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [position, setPosition] = useState(
+    selectedPosition || "General Application"
+  );
   const [roleInterest, setRoleInterest] = useState("");
   const [portfolioUrl, setPortfolioUrl] = useState("");
   const [message, setMessage] = useState("");
@@ -31,8 +39,19 @@ export function ContactForm({
 
   const isCareers = mode === "careers";
 
+  useEffect(() => {
+    router.prefetch("/thank-you");
+  }, [router]);
+
+  useEffect(() => {
+    if (selectedPosition) {
+      setPosition(selectedPosition);
+    }
+  }, [selectedPosition]);
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status.type === "submitting") return;
     setStatus({ type: "submitting" });
 
     try {
@@ -45,6 +64,7 @@ export function ContactForm({
           lastName,
           email,
           phone,
+          position: isCareers ? position : "",
           roleInterest: isCareers ? roleInterest : "",
           portfolioUrl: isCareers ? portfolioUrl : "",
           message,
@@ -64,6 +84,16 @@ export function ContactForm({
         return;
       }
 
+      triggerSuccessHaptic();
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setPhone("");
+      setPosition("General Application");
+      setRoleInterest("");
+      setPortfolioUrl("");
+      setMessage("");
+      setWebsite("");
       router.push("/thank-you");
     } catch {
       setStatus({
@@ -74,16 +104,22 @@ export function ContactForm({
   }
 
   const inputClassName =
-    "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder-slate-500 dark:focus:border-blue-400";
+    "w-full rounded-[12px] border border-slate-300/90 bg-white/95 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-2xs transition-all focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 dark:border-white/[0.1] dark:bg-[#151517]/95 dark:text-[#fafafa] dark:placeholder-[#a4a4ab]/70 dark:focus:border-cyan-500 dark:focus:ring-cyan-500/20";
 
   const labelClassName =
-    "mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300";
+    "mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-[#a4a4ab]";
 
   return (
     <div>
-      <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white mb-6">
-        {heading}
-      </h2>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-slate-950 dark:text-[#fafafa]">
+          {heading}
+        </h2>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+          24h Reply
+        </span>
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {/* Honeypot anti-spam field hidden from humans */}
@@ -176,36 +212,65 @@ export function ContactForm({
         </div>
 
         {isCareers && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-4">
             <div>
-              <label htmlFor="careers-role" className={labelClassName}>
-                Area of Interest
+              <label htmlFor="careers-position" className={labelClassName}>
+                Position Applying For <span className="text-red-500">*</span>
               </label>
-              <input
-                id="careers-role"
-                name="roleInterest"
-                type="text"
+              <select
+                id="careers-position"
+                name="position"
                 suppressHydrationWarning
-                placeholder="e.g. Full-Stack Engineering, AI, Design"
-                value={roleInterest}
-                onChange={(e) => setRoleInterest(e.target.value)}
+                value={position}
+                onChange={(e) => setPosition(e.target.value)}
                 className={inputClassName}
-              />
+              >
+                <option value="General Application" className="dark:bg-[#0d1324]">
+                  General Application
+                </option>
+                {positionOptions.map((roleName) => (
+                  <option
+                    key={roleName}
+                    value={roleName}
+                    className="dark:bg-[#0d1324]"
+                  >
+                    {roleName}
+                  </option>
+                ))}
+              </select>
             </div>
-            <div>
-              <label htmlFor="careers-portfolio" className={labelClassName}>
-                LinkedIn / Portfolio / Resume Link
-              </label>
-              <input
-                id="careers-portfolio"
-                name="portfolioUrl"
-                type="url"
-                suppressHydrationWarning
-                placeholder="https://linkedin.com/in/..."
-                value={portfolioUrl}
-                onChange={(e) => setPortfolioUrl(e.target.value)}
-                className={inputClassName}
-              />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="careers-role" className={labelClassName}>
+                  Area of Interest
+                </label>
+                <input
+                  id="careers-role"
+                  name="roleInterest"
+                  type="text"
+                  suppressHydrationWarning
+                  placeholder="e.g. Full-Stack Engineering, AI, Design"
+                  value={roleInterest}
+                  onChange={(e) => setRoleInterest(e.target.value)}
+                  className={inputClassName}
+                />
+              </div>
+              <div>
+                <label htmlFor="careers-portfolio" className={labelClassName}>
+                  LinkedIn / Portfolio / Resume Link
+                </label>
+                <input
+                  id="careers-portfolio"
+                  name="portfolioUrl"
+                  type="url"
+                  suppressHydrationWarning
+                  placeholder="https://linkedin.com/in/..."
+                  value={portfolioUrl}
+                  onChange={(e) => setPortfolioUrl(e.target.value)}
+                  className={inputClassName}
+                />
+              </div>
             </div>
           </div>
         )}
@@ -243,7 +308,7 @@ export function ContactForm({
           type="submit"
           suppressHydrationWarning
           disabled={status.type === "submitting"}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-medium text-white shadow-sm transition-all hover:from-blue-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-slate-950 px-5 text-sm font-medium text-white shadow-[0_6px_20px_rgba(15,23,42,0.18)] transition-all hover:-translate-y-0.5 hover:bg-slate-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:bg-[#fafafa] dark:text-[#0b0b0c] dark:hover:bg-white"
         >
           {status.type === "submitting" ? (
             <>

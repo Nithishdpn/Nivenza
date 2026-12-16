@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { triggerSuccessHaptic } from "@/lib/utils/haptics";
 
 export function ConsultCtaForm() {
   const router = useRouter();
@@ -11,8 +12,13 @@ export function ConsultCtaForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorText, setErrorText] = useState("");
 
+  useEffect(() => {
+    router.prefetch("/thank-you");
+  }, [router]);
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
     setStatus("submitting");
     setErrorText("");
 
@@ -36,6 +42,9 @@ export function ConsultCtaForm() {
         return;
       }
 
+      triggerSuccessHaptic();
+      setEmail("");
+      setWebsite("");
       router.push("/thank-you");
     } catch {
       setStatus("error");

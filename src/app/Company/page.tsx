@@ -16,6 +16,7 @@ import {
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { CompanyLightfallBg } from "@/components/company/CompanyLightfallBg";
 
 export const metadata: Metadata = {
   title: "About Us - PJN Technologies",
@@ -154,7 +155,8 @@ const PROCESS_STEPS = [
 
 export default function CompanyPage() {
   return (
-    <>
+    <div className="relative isolate">
+      <CompanyLightfallBg />
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={aboutPageSchema} />
 
@@ -193,13 +195,13 @@ export default function CompanyPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-white/[0.04]">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-8 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#151517]/88">
             <div className="grid grid-cols-3 gap-6 text-center">
               <div>
                 <p className="text-3xl sm:text-4xl font-semibold text-blue-600 dark:text-blue-400">
                   <AnimatedCounter value="50+" />
                 </p>
-                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   Projects Delivered
                 </p>
               </div>
@@ -207,7 +209,7 @@ export default function CompanyPage() {
                 <p className="text-3xl sm:text-4xl font-semibold text-indigo-600 dark:text-indigo-400">
                   <AnimatedCounter value="12+" />
                 </p>
-                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   Years of Expertise
                 </p>
               </div>
@@ -215,7 +217,7 @@ export default function CompanyPage() {
                 <p className="text-3xl sm:text-4xl font-semibold text-purple-600 dark:text-purple-400">
                   <AnimatedCounter value="450+" />
                 </p>
-                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   Talented Minds
                 </p>
               </div>
@@ -230,7 +232,7 @@ export default function CompanyPage() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
             What we believe
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-slate-700 dark:text-slate-300">
             Principles that guide how we build, collaborate, and ship.
           </p>
         </div>
@@ -241,7 +243,7 @@ export default function CompanyPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 dark:border-white/10 dark:bg-white/[0.04]"
+                className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 shadow-2xs backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-blue-300 dark:border-white/10 dark:bg-[#151517]/88"
               >
                 <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -264,7 +266,7 @@ export default function CompanyPage() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Our Core Values
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-slate-700 dark:text-slate-300">
             These values are at the core of who we are and what we do.
           </p>
         </div>
@@ -275,7 +277,7 @@ export default function CompanyPage() {
             return (
               <div
                 key={val.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xs transition-all hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/[0.04]"
+                className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 text-center shadow-2xs backdrop-blur-md transition-all hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#151517]/88"
               >
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -312,7 +314,7 @@ export default function CompanyPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-white/10 dark:bg-white/[0.04]">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 shadow-2xs backdrop-blur-md dark:border-white/10 dark:bg-[#151517]/88">
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
               At a glance
             </h3>
@@ -358,7 +360,7 @@ export default function CompanyPage() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
             How we work
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-slate-700 dark:text-slate-300">
             A simple, repeatable process that keeps momentum high and risk low.
           </p>
         </div>
@@ -369,7 +371,7 @@ export default function CompanyPage() {
             return (
               <div
                 key={step.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-white/10 dark:bg-white/[0.04]"
+                className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 shadow-2xs backdrop-blur-md dark:border-white/10 dark:bg-[#151517]/88"
               >
                 <div className="mb-3 flex items-center gap-2.5">
                   <Icon
@@ -391,7 +393,7 @@ export default function CompanyPage() {
 
       {/* Careers Banner + CTA */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8 pb-20">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs dark:border-white/10 dark:bg-white/[0.04]">
+        <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs backdrop-blur-md dark:border-white/10 dark:bg-[#151517]/88">
           <div>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Careers at PJN Technologies
@@ -409,11 +411,11 @@ export default function CompanyPage() {
           </Link>
         </div>
 
-        <div className="max-w-3xl mx-auto rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]">
+        <div className="max-w-3xl mx-auto rounded-2xl border border-slate-200/90 bg-white/92 p-8 sm:p-10 text-center shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#151517]/88">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Join the teams shipping faster
           </h2>
-          <p className="mt-3 mb-6 text-slate-600 dark:text-slate-400">
+          <p className="mt-3 mb-6 text-slate-600 dark:text-slate-300">
             Tell us about your goals. We&apos;ll come back with a clear plan and
             timeline.
           </p>
@@ -426,6 +428,6 @@ export default function CompanyPage() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

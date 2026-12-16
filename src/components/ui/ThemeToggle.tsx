@@ -29,7 +29,7 @@ export function ThemeToggle() {
           ? `Switch to ${isDark ? "light" : "dark"} mode`
           : "Toggle theme"
       }
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-md transition-all duration-200 hover:scale-[1.04] hover:bg-white hover:text-slate-950 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/15 dark:bg-white/[0.08] dark:text-slate-200 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] dark:hover:bg-white/[0.15] dark:hover:text-white"
     >
       {mounted ? (
         isDark ? (

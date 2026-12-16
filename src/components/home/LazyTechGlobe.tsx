@@ -42,6 +42,10 @@ export function LazyTechGlobe() {
   const [shouldMount, setShouldMount] = useState(false);
 
   useEffect(() => {
+    // Only mount heavy WebGL globe on desktop (>= 1024px); removed completely in mobile view
+    const isDesktop = window.matchMedia("(min-width: 1024px)");
+    if (!isDesktop.matches) return;
+
     const el = containerRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
@@ -64,7 +68,10 @@ export function LazyTechGlobe() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full flex items-center justify-center">
+    <div
+      ref={containerRef}
+      className="hidden lg:flex w-full items-center justify-center"
+    >
       {shouldMount ? (
         <GlobeErrorBoundary>
           <TechGlobe />

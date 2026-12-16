@@ -1,0 +1,291 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Mail,
+  MapPin,
+  X,
+} from "lucide-react";
+import openingsJson from "@/data/careers-openings.json";
+import { SITE_CONFIG } from "@/data/site";
+import { ContactForm } from "@/components/forms/ContactForm";
+
+export interface CareerOpening {
+  id: string;
+  role: string;
+  department: string;
+  location: string;
+  employmentType: string;
+  experience: string;
+  postedDate: string;
+  summary: string;
+  description: string;
+  requiredSkills: string[];
+  active?: boolean;
+}
+
+const ALL_OPENINGS: CareerOpening[] = (openingsJson.openings ?? []).filter(
+  (job) => job.active !== false
+);
+
+export function CareersOpeningsSection() {
+  const [selectedJob, setSelectedJob] = useState<CareerOpening | null>(null);
+  const [formPosition, setFormPosition] = useState<string>(
+    ALL_OPENINGS[0]?.role ?? "General Application"
+  );
+
+  const positionOptions = ALL_OPENINGS.map((job) => job.role);
+
+  const handleSelectOpening = (job: CareerOpening) => {
+    setSelectedJob((prev) => (prev?.id === job.id ? null : job));
+    setFormPosition(job.role);
+  };
+
+  const handleApplyForSelected = (job: CareerOpening) => {
+    setFormPosition(job.role);
+    const applyEl = document.getElementById("apply");
+    if (applyEl) {
+      const top = applyEl.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  };
+
+  return (
+    <>
+      {/* Open Positions */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-xs font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-400">
+            Careers
+          </p>
+          <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            Open Positions
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Click any opening below to review full role details and apply
+            directly.
+          </p>
+        </div>
+
+        {ALL_OPENINGS.length === 0 ? (
+          <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white/90 p-8 sm:p-10 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200">
+              <Briefcase className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              We don&apos;t have any open positions at the moment, but
+              we&apos;re always interested in connecting with talented people.
+            </p>
+            <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
+              <Link
+                href="#apply"
+                className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-medium text-white hover:from-blue-500 hover:to-indigo-500"
+              >
+                Send Your Resume
+              </Link>
+              <a
+                href={`mailto:${SITE_CONFIG.email}?subject=Career%20Inquiry%20-%20PJN%20Technologies`}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Email {SITE_CONFIG.email}
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {ALL_OPENINGS.map((job) => {
+                const isSelected = selectedJob?.id === job.id;
+                return (
+                  <button
+                    key={job.id}
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={() => handleSelectOpening(job)}
+                    aria-expanded={isSelected}
+                    className={`group text-left flex h-full flex-col justify-between rounded-3xl border p-6 transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                      isSelected
+                        ? "border-purple-500 bg-purple-50/70 shadow-md dark:border-purple-400/70 dark:bg-purple-500/10"
+                        : "border-purple-200/70 bg-white/90 shadow-xs hover:border-purple-400/70 hover:shadow-lg dark:border-white/10 dark:bg-[#0c101d] dark:hover:border-white/25"
+                    }`}
+                  >
+                    <div>
+                      <div className="mb-4 flex items-center justify-between gap-2">
+                        <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-800 dark:bg-purple-500/15 dark:text-purple-300">
+                          {job.department}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                          {job.postedDate}
+                        </span>
+                      </div>
+
+                      <h3 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                        {job.role}
+                      </h3>
+
+                      <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          {job.experience}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          {job.location}
+                        </span>
+                      </div>
+
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {job.summary}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {job.requiredSkills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-purple-700 dark:border-white/10 dark:text-purple-300">
+                      <span>
+                        {isSelected ? "Viewing Details" : "View Details & Apply"}
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Expanded Role Details Panel when an Opening Card is Clicked */}
+            {selectedJob && (
+              <div
+                id="selected-role-details"
+                className="rounded-3xl border border-purple-300/80 bg-white/95 p-6 sm:p-8 shadow-lg dark:border-purple-400/40 dark:bg-[#0d1222]"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200/80 pb-5 dark:border-white/10">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-purple-700 dark:text-purple-300">
+                      <span>{selectedJob.department}</span>
+                      <span>&bull;</span>
+                      <span>{selectedJob.employmentType}</span>
+                      <span>&bull;</span>
+                      <span>Posted {selectedJob.postedDate}</span>
+                    </div>
+                    <h3 className="mt-1.5 text-2xl font-semibold text-slate-900 dark:text-white">
+                      {selectedJob.role}
+                    </h3>
+                    <div className="mt-2 flex flex-wrap gap-4 text-sm text-slate-600 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="h-4 w-4" aria-hidden="true" />
+                        Experience: {selectedJob.experience}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-4 w-4" aria-hidden="true" />
+                        {selectedJob.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={() => setSelectedJob(null)}
+                    aria-label="Close role details"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:border-white/15 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="mt-5 grid gap-6 md:grid-cols-12">
+                  <div className="md:col-span-7 space-y-3">
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Role Overview
+                    </h4>
+                    <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                      {selectedJob.description}
+                    </p>
+                  </div>
+
+                  <div className="md:col-span-5 space-y-3">
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Required Skills
+                    </h4>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {selectedJob.requiredSkills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"
+                        >
+                          <CheckCircle2
+                            className="h-4 w-4 shrink-0 text-purple-600 dark:text-purple-400"
+                            aria-hidden="true"
+                          />
+                          <span>{skill}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4 dark:border-white/10">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    Selected below in the application form:{" "}
+                    <strong className="text-slate-900 dark:text-white">
+                      {selectedJob.role}
+                    </strong>
+                  </p>
+                  <button
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={() => handleApplyForSelected(selectedJob)}
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110"
+                  >
+                    Apply for {selectedJob.role}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Careers Application Form (Automatically synced with selected opening) */}
+      <section
+        id="apply"
+        className="mx-auto max-w-3xl px-4 sm:px-6 pt-4 pb-20 scroll-mt-24"
+      >
+        <div className="rounded-3xl border border-purple-200/70 bg-white/95 p-6 sm:p-9 shadow-sm dark:border-white/10 dark:bg-[#0c101d]">
+          <ContactForm
+            mode="careers"
+            heading={
+              selectedJob
+                ? `Apply for ${selectedJob.role}`
+                : "Send Your Resume"
+            }
+            submitLabel="Submit Application"
+            selectedPosition={formPosition}
+            positionOptions={positionOptions}
+          />
+        </div>
+      </section>
+    </>
+  );
+}

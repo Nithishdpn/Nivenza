@@ -1,12 +1,15 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import {
   consultPayloadSchema,
   contactPayloadSchema,
+  normalizeSafeHttpUrl,
+  type LeadRecord,
 } from "@/lib/validation/contact";
 import {
   MailConfigError,
   sendContactEmail,
 } from "@/lib/email/send-contact-email";
+import { logLeadToSheet, SheetConfigError } from "@/lib/sheets/log-to-sheet";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -14,6 +17,15 @@ const requestLog = new Map<string, number[]>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  // Prune stale IPs periodically to prevent unbounded memory growth
+  if (requestLog.size > 500) {
+    for (const [key, times] of requestLog.entries()) {
+      const fresh = times.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+      if (fresh.length === 0) requestLog.delete(key);
+      else requestLog.set(key, fresh);
+    }
+  }
+
   const timestamps = (requestLog.get(ip) ?? []).filter(
     (t) => now - t < RATE_LIMIT_WINDOW_MS
   );
@@ -24,6 +36,13 @@ function isRateLimited(ip: string): boolean {
   timestamps.push(now);
   requestLog.set(ip, timestamps);
   return false;
+}
+
+function getSafeErrorName(reason: unknown): string {
+  if (reason instanceof Error) {
+    return `${reason.name}: ${reason.message}`;
+  }
+  return "Unknown error";
 }
 
 export async function POST(request: NextRequest) {
@@ -44,12 +63,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = (await request.json()) as Record<string, unknown>;
+    let body: Record<string, unknown>;
+    try {
+      body = (await request.json()) as Record<string, unknown>;
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return NextResponse.json(
+          { ok: false, error: "Invalid request payload." },
+          { status: 400 }
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: "Invalid JSON payload." },
+        { status: 400 }
+      );
+    }
 
     // Silent success for honeypot spam trap
     if (typeof body.website === "string" && body.website.trim().length > 0) {
       return NextResponse.json({ ok: true });
     }
+
+    let lead: LeadRecord;
 
     if (body.inquiryType === "consult") {
       const parsed = consultPayloadSchema.safeParse(body);
@@ -65,63 +100,113 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      await sendContactEmail({
+      lead = {
+        timestamp: new Date().toISOString(),
         inquiryType: "consult",
         firstName: "Consultation Lead",
         lastName: "",
         email: parsed.data.email,
         phone: "",
+        position: "",
+        roleInterest: "",
+        portfolioUrl: "",
         message: "Requested a consultation from the PJN Technologies homepage.",
-      });
+      };
+    } else {
+      const parsed = contactPayloadSchema.safeParse(body);
+      if (!parsed.success) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              parsed.error.issues[0]?.message ||
+              "Please check the required fields and try again.",
+          },
+          { status: 400 }
+        );
+      }
 
-      return NextResponse.json({ ok: true });
+      const safePortfolioUrl = parsed.data.portfolioUrl
+        ? normalizeSafeHttpUrl(parsed.data.portfolioUrl) || ""
+        : "";
+
+      lead = {
+        timestamp: new Date().toISOString(),
+        inquiryType: parsed.data.inquiryType,
+        firstName: parsed.data.firstName,
+        lastName: parsed.data.lastName,
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        position: parsed.data.position,
+        roleInterest: parsed.data.roleInterest,
+        portfolioUrl: safePortfolioUrl,
+        message: parsed.data.message,
+      };
     }
 
-    const parsed = contactPayloadSchema.safeParse(body);
-    if (!parsed.success) {
+    const emailPromise = sendContactEmail(lead);
+    const sheetPromise = logLeadToSheet(lead);
+    const settledPromise = Promise.allSettled([emailPromise, sheetPromise]);
+
+    // Ensure background logging/completion stays alive and logs any partial failure
+    const inspectResults = async () => {
+      const [emailResult, sheetResult] = await settledPromise;
+      if (emailResult.status === "rejected") {
+        console.error(
+          "Email delivery failed:",
+          getSafeErrorName(emailResult.reason)
+        );
+      }
+      if (sheetResult.status === "rejected") {
+        console.error(
+          "Google Sheets logging failed:",
+          getSafeErrorName(sheetResult.reason)
+        );
+      }
+      return { emailResult, sheetResult };
+    };
+
+    try {
+      after(inspectResults);
+    } catch {
+      void inspectResults();
+    }
+
+    try {
+      // Respond as soon as at least one channel (Gmail or Google Sheets) succeeds
+      await Promise.any([emailPromise, sheetPromise]);
+      return NextResponse.json({ ok: true });
+    } catch {
+      const { emailResult, sheetResult } = await inspectResults();
+
+      const bothUnconfigured =
+        emailResult.status === "rejected" &&
+        sheetResult.status === "rejected" &&
+        emailResult.reason instanceof MailConfigError &&
+        sheetResult.reason instanceof SheetConfigError;
+
+      if (bothUnconfigured) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              "Submission service is not configured on the server yet. Please email contact@pjntech.com directly.",
+          },
+          { status: 503 }
+        );
+      }
+
       return NextResponse.json(
         {
           ok: false,
           error:
-            parsed.error.issues[0]?.message ||
-            "Please check the required fields and try again.",
+            "Unable to send your message at the moment. Please try again shortly or email contact@pjntech.com.",
         },
-        { status: 400 }
+        { status: 502 }
       );
     }
-
-    if (
-      parsed.data.inquiryType !== "careers" &&
-      parsed.data.phone.trim().length < 5
-    ) {
-      return NextResponse.json(
-        { ok: false, error: "Phone number is required." },
-        { status: 400 }
-      );
-    }
-
-    await sendContactEmail({
-      inquiryType: parsed.data.inquiryType,
-      firstName: parsed.data.firstName,
-      lastName: parsed.data.lastName,
-      email: parsed.data.email,
-      phone: parsed.data.phone,
-      roleInterest: parsed.data.roleInterest,
-      portfolioUrl: parsed.data.portfolioUrl,
-      message: parsed.data.message,
-    });
-
-    return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("Contact submission error:", err);
-
-    if (err instanceof MailConfigError) {
-      return NextResponse.json(
-        { ok: false, error: err.message },
-        { status: 503 }
-      );
-    }
-
+    console.error("Unexpected contact API error:", getSafeErrorName(err));
     return NextResponse.json(
       {
         ok: false,

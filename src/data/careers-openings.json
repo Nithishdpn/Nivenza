@@ -1,0 +1,64 @@
+{
+  "openings": [
+    {
+      "id": "fullstack-nextjs-engineer",
+      "role": "Full-Stack Next.js Engineer",
+      "department": "Engineering",
+      "location": "Bengaluru / Hybrid",
+      "employmentType": "Full-Time",
+      "experience": "2–4 Years",
+      "postedDate": "2026-12-10",
+      "summary": "Build fast, accessible web platforms and APIs using Next.js, TypeScript, and modern cloud tooling.",
+      "description": "Join our engineering squad to architect and ship high-performance client applications, server-rendered marketing platforms, and scalable REST integrations. You will collaborate directly with designers and product leads from specification through production deployment.",
+      "requiredSkills": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "REST APIs"
+      ],
+      "active": true
+    },
+    {
+      "id": "ai-automation-developer",
+      "role": "AI & Automation Developer",
+      "department": "AI Solutions",
+      "location": "Remote / Hybrid",
+      "employmentType": "Full-Time",
+      "experience": "1–3 Years",
+      "postedDate": "2026-12-12",
+      "summary": "Design practical LLM workflows, intelligent agents, and data automation pipelines for client systems.",
+      "description": "Work on applied AI integrations, document/workflow automation, structured extraction, and evaluation tooling that solve measurable operational problems for growing businesses.",
+      "requiredSkills": [
+        "Python",
+        "TypeScript",
+        "LLM APIs",
+        "Prompt Engineering",
+        "Data Pipelines",
+        "FastAPI / Node.js"
+      ],
+      "active": true
+    },
+    {
+      "id": "performance-marketing-specialist",
+      "role": "Performance Marketing & SEO Specialist",
+      "department": "Growth & Marketing",
+      "location": "Remote / Hybrid",
+      "employmentType": "Full-Time",
+      "experience": "2–4 Years",
+      "postedDate": "2026-12-14",
+      "summary": "Own technical SEO audits, paid acquisition campaigns, and conversion analytics across client accounts.",
+      "description": "Lead technical search optimization, Google & Meta campaign execution, attribution tracking, and monthly growth reporting to drive qualified pipeline for technology and service brands.",
+      "requiredSkills": [
+        "Technical SEO",
+        "Google Ads",
+        "Meta Ads",
+        "Google Analytics / GTM",
+        "CRO",
+        "Keyword Strategy"
+      ],
+      "active": true
+    }
+  ]
+}

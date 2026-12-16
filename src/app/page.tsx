@@ -5,7 +5,7 @@ import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { COMPANY_METRICS } from "@/data/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import { HeroSplineBackground } from "@/components/home/HeroSplineBackground";
+import { HeroDotGridBackground } from "@/components/home/HeroDotGridBackground";
 import { HeroTypingEffect } from "@/components/home/HeroTypingEffect";
 import { PartnerMarquee } from "@/components/home/PartnerMarquee";
 import { LazyTechGlobe } from "@/components/home/LazyTechGlobe";
@@ -153,10 +153,10 @@ export default function HomePage() {
         id="home"
         className="relative flex min-h-[88vh] sm:min-h-[94vh] items-center justify-center overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24"
       >
-        <HeroSplineBackground />
+        <HeroDotGridBackground />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 text-center">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl xl:text-[4.75rem] font-semibold tracking-tight leading-[1.06] text-slate-950 dark:text-white">
+        <div className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 text-center">
+          <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-medium tracking-[-0.042em] leading-[1.06] text-balance text-slate-950 dark:text-[#fafafa]">
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
               Digital Transformation
             </span>{" "}
@@ -170,17 +170,20 @@ export default function HomePage() {
             for measurable business growth.
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
             <Link
               href="/Contact"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-slate-900 px-7 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+              className="liquid-glass-cta-primary group inline-flex w-auto items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               Let&apos;s Talk
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
             <Link
               href="#services"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-slate-300/80 bg-white/75 px-7 py-3 text-sm font-medium text-slate-800 backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+              className="liquid-glass-cta-secondary inline-flex w-auto items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               Explore Services
             </Link>
@@ -203,71 +206,81 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Shaping Tomorrow's Technology — sticky borderless globe + scroll-arranged pillars */}
+      {/* Shaping Tomorrow's Technology — dotted ReactBits stage + sticky borderless globe + Execution-style cards */}
       <section
         id="pjntech-tech"
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
       >
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          <div className="lg:col-span-7 space-y-8">
-            <ScrollSectionReveal>
-              <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
-                Global Engineering
-              </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-slate-900 dark:text-white">
-                Shaping{" "}
-                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
-                  Tomorrow&apos;s
-                </span>{" "}
-                Technology
-              </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                Engineering rigor meets product thinking to ship secure,
-                scalable platforms.{" "}
-                <Link
-                  href="/Company"
-                  className="font-medium text-blue-600 hover:underline dark:text-blue-400"
-                >
-                  About our company →
-                </Link>
-              </p>
-            </ScrollSectionReveal>
+        <div className="reactbits-dot-surface relative overflow-hidden rounded-[22px] border border-purple-200/60 bg-white/55 p-6 sm:p-10 lg:p-12 shadow-inner dark:border-transparent dark:bg-[#0b0b0c] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075)]">
+          {/* Soft radial vignette keeping edges blended */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_50%,transparent_45%,rgba(250,248,255,0.8)_100%)] dark:bg-[radial-gradient(ellipse_85%_85%_at_50%_50%,transparent_45%,rgba(11,11,12,0.88)_100%)]"
+          />
 
-            <ScrollPillarsGrid />
+          <div className="relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-8">
+              <ScrollSectionReveal>
+                <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
+                  Global Engineering
+                </p>
+                <h2 className="mt-2 text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-[-0.035em] leading-[1.07] text-slate-950 dark:text-[#fafafa]">
+                  Shaping{" "}
+                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
+                    Tomorrow&apos;s
+                  </span>{" "}
+                  Technology
+                </h2>
+                <p className="mt-4 max-w-xl text-[16px] leading-[1.55] text-slate-600 dark:text-[#a4a4ab]">
+                  Engineering rigor meets product thinking to ship secure,
+                  scalable platforms.{" "}
+                  <Link
+                    href="/Company"
+                    className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                  >
+                    About our company →
+                  </Link>
+                </p>
+              </ScrollSectionReveal>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-              {COMPANY_METRICS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 text-center dark:border-white/10 dark:bg-white/[0.03]"
-                >
-                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-blue-600 dark:text-blue-400">
-                    <AnimatedCounter value={stat.value} />
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+              <ScrollPillarsGrid />
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-2">
+                {COMPANY_METRICS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="group rounded-[22px] border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.067)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 dark:border-transparent dark:bg-[#151517] dark:shadow-[0_6px_18px_rgba(0,0,0,0.067),inset_0_0_0_1px_rgba(255,255,255,0.075)] dark:hover:bg-[#19191d]"
+                  >
+                    <div className="reactbits-dot-surface rounded-[16px] border border-slate-900/[0.06] bg-slate-950/[0.035] px-2.5 py-3 text-center dark:border-white/[0.075] dark:bg-[#0b0b0c]">
+                      <p className="text-2xl sm:text-3xl font-medium tracking-tight text-blue-600 dark:text-[#fafafa]">
+                        <AnimatedCounter value={stat.value} />
+                      </p>
+                    </div>
+                    <p className="px-2 py-2.5 text-center text-[12px] font-medium text-slate-600 dark:text-[#a4a4ab]">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <LazyTechGlobe />
+            <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
+              <LazyTechGlobe />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Services Section — Apple-inspired scroll-driven cards */}
+      {/* Services Section — ReactBits bento card wall with scroll-driven entrance */}
       <section
         id="services"
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
       >
         <ScrollSectionReveal className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
             Capabilities
           </p>
-          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
             Services Built to Scale
           </h2>
           <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
@@ -324,16 +337,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Client Reviews — Scroll-triggered sequential showcase */}
+      {/* Client Reviews — ReactBits-inspired 2-row moving people review wall */}
       <section
         id="testimonials"
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        className="mx-auto max-w-[2112px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
       >
         <ScrollSectionReveal className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-indigo-400">
+          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
             Client Stories
           </p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
             Trusted by{" "}
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
               ambitious teams
@@ -347,13 +360,13 @@ export default function HomePage() {
       {/* FAQ Section — Interactive expandable accordion */}
       <section
         id="faq"
-        className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
       >
         <ScrollSectionReveal className="text-center mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-indigo-400">
+          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
             FAQ
           </p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
             Common Questions
           </h2>
         </ScrollSectionReveal>
@@ -366,7 +379,7 @@ export default function HomePage() {
         id="contact"
         className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-24 pt-4"
       >
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-12 text-center shadow-sm dark:border-white/10 dark:bg-[#0b101d]">
+        <div className="rounded-[22px] border border-slate-200/90 bg-white/95 p-8 sm:p-12 text-center shadow-[0_6px_18px_rgba(0,0,0,0.067)] dark:border-transparent dark:bg-[#151517] dark:shadow-[0_6px_32px_rgba(0,0,0,0.13),inset_0_0_0_1px_rgba(255,255,255,0.075)]">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Let&apos;s build something great
           </h2>

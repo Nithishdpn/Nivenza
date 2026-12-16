@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import type { ReactNode } from "react";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
@@ -9,22 +9,22 @@ import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/layout/PageTransition";
 import "./globals.css";
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#05070e" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
   ],
 };
 
@@ -79,10 +79,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en-US"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakarta.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <GoogleTagManager gtmId={SITE_CONFIG.gtmId} />
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#05070e] dark:text-slate-100 antialiased selection:bg-blue-500/20">
+      <body className="min-h-screen flex flex-col bg-[#faf8ff] text-slate-900 dark:bg-[#0b0b0c] dark:text-[#fafafa] antialiased selection:bg-purple-500/20">
         <ThemeProvider>
           <a
             href="#main-content"
