@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TECHNOLOGY_CARDS } from "@/data/home";
 import { ReactBitsServiceCard } from "@/components/home/ReactBitsServiceCard";
-
-gsap.registerPlugin(ScrollTrigger);
+import { setupBidirectionalCardScroll } from "@/components/home/animateBidirectionalCards";
 
 // Matches ReactBits layout: Row 1 (2 wide), Row 2 (3 compact), Row 3 (widescreen feature)
 const TECH_SPANS = [
@@ -24,34 +21,7 @@ export function ScrollTechnologyShowcase() {
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-tech-card]", el);
-      gsap.set(cards, {
-        x: (i) => (i % 2 === 0 ? -30 : 30),
-        y: 12,
-        opacity: 0,
-      });
-
-      ScrollTrigger.batch(cards, {
-        start: "top 90%",
-        once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: "power3.out",
-            clearProps: "transform",
-          });
-        },
-      });
-    });
-
-    return () => mm.revert();
+    return setupBidirectionalCardScroll(el, "[data-tech-card]", 44);
   }, []);
 
   return (

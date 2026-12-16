@@ -9,6 +9,7 @@ import { HeroDotGridBackground } from "@/components/home/HeroDotGridBackground";
 import { HeroTypingEffect } from "@/components/home/HeroTypingEffect";
 import { PartnerMarquee } from "@/components/home/PartnerMarquee";
 import { LazyTechGlobe } from "@/components/home/LazyTechGlobe";
+import { HomeSpotlightCard } from "@/components/home/HomeSpotlightCard";
 import { ScrollPillarsGrid } from "@/components/home/ScrollPillarsGrid";
 import { ScrollTechnologyShowcase } from "@/components/home/ScrollTechnologyShowcase";
 import { ScrollMarketingShowcase } from "@/components/home/ScrollMarketingShowcase";
@@ -247,11 +248,11 @@ export default function HomePage() {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-2">
                 {COMPANY_METRICS.map((stat) => (
-                  <div
+                  <HomeSpotlightCard
                     key={stat.label}
-                    className="group rounded-[22px] border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.067)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 dark:border-transparent dark:bg-[#151517] dark:shadow-[0_6px_18px_rgba(0,0,0,0.067),inset_0_0_0_1px_rgba(255,255,255,0.075)] dark:hover:bg-[#19191d]"
+                    className="group rounded-[16px] sm:rounded-[22px] p-1.5 transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    <div className="reactbits-dot-surface rounded-[16px] border border-slate-900/[0.06] bg-slate-950/[0.035] px-2.5 py-3 text-center dark:border-white/[0.075] dark:bg-[#0b0b0c]">
+                    <div className="reactbits-dot-surface rounded-[14px] sm:rounded-[16px] border border-slate-900/[0.06] bg-slate-950/[0.035] px-2.5 py-3 text-center dark:border-white/[0.075] dark:bg-[#0b0b0c]">
                       <p className="text-2xl sm:text-3xl font-medium tracking-tight text-blue-600 dark:text-[#fafafa]">
                         <AnimatedCounter value={stat.value} />
                       </p>
@@ -259,7 +260,7 @@ export default function HomePage() {
                     <p className="px-2 py-2.5 text-center text-[12px] font-medium text-slate-600 dark:text-[#a4a4ab]">
                       {stat.label}
                     </p>
-                  </div>
+                  </HomeSpotlightCard>
                 ))}
               </div>
             </div>
@@ -379,7 +380,7 @@ export default function HomePage() {
         id="contact"
         className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-24 pt-4"
       >
-        <div className="rounded-[22px] border border-slate-200/90 bg-white/95 p-8 sm:p-12 text-center shadow-[0_6px_18px_rgba(0,0,0,0.067)] dark:border-transparent dark:bg-[#151517] dark:shadow-[0_6px_32px_rgba(0,0,0,0.13),inset_0_0_0_1px_rgba(255,255,255,0.075)]">
+        <HomeSpotlightCard className="rounded-[22px] p-8 sm:p-12 text-center">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Let&apos;s build something great
           </h2>
@@ -387,7 +388,7 @@ export default function HomePage() {
             Share your email and we&apos;ll follow up with a clear roadmap.
           </p>
           <ConsultCtaForm />
-        </div>
+        </HomeSpotlightCard>
       </section>
     </>
   );
