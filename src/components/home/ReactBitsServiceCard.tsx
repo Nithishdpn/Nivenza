@@ -8,6 +8,7 @@ interface ReactBitsServiceCardProps {
   description: string;
   href: string;
   image: string;
+  imageScale?: number;
   wideHorizontal?: boolean;
 }
 
@@ -16,23 +17,27 @@ export function ReactBitsServiceCard({
   description,
   href,
   image,
+  imageScale = 1.4,
   wideHorizontal = false,
 }: ReactBitsServiceCardProps) {
   const previewStage = (
     <div
       className={`relative flex items-center justify-center overflow-hidden rounded-[12px] sm:rounded-[16px] border border-slate-900/[0.08] bg-[#111111] dark:border-white/[0.06] dark:bg-[#111111] ${
         wideHorizontal
-          ? "h-32 sm:h-52 lg:h-56 lg:w-[54%] shrink-0"
-          : "h-32 sm:h-52 w-full"
+          ? "h-36 sm:h-56 lg:h-60 lg:w-[54%] shrink-0"
+          : "h-36 sm:h-56 w-full"
       }`}
     >
-      <Image
-        src={image}
-        alt={title}
-        width={800}
-        height={800}
-        className="h-full w-full object-contain object-center p-1 sm:p-2 scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.18]"
-      />
+      <span className="flex h-full w-full items-center justify-center transition-transform duration-500 ease-out group-hover:scale-105">
+        <Image
+          src={image}
+          alt={title}
+          width={800}
+          height={800}
+          style={{ transform: `scale(${imageScale})` }}
+          className="h-full w-full object-contain object-center"
+        />
+      </span>
 
       {/* Subtle bottom vignette blending cleanly with card body */}
       <div

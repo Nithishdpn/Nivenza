@@ -43,6 +43,7 @@ export function ScrollMarketingShowcase() {
             description={card.description}
             href={card.href}
             image={card.image}
+            imageScale={card.imageScale}
           />
         </div>
       ))}

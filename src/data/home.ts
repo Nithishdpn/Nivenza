@@ -85,6 +85,7 @@ export const MARKETING_CARDS = [
     icon: "smartphone" as const,
     tags: ["ASO", "Mobile Ads", "SMS"],
     image: "/assets/services/mobile markting.png",
+    imageScale: 1.72,
   },
   {
     title: "PPC Marketing",
@@ -95,6 +96,7 @@ export const MARKETING_CARDS = [
     icon: "mouse-pointer" as const,
     tags: ["Google Ads", "Meta Ads", "LinkedIn"],
     image: "/assets/services/ppc market.png",
+    imageScale: 1.46,
   },
   {
     title: "Social Media Marketing",
@@ -105,6 +107,7 @@ export const MARKETING_CARDS = [
     icon: "megaphone" as const,
     tags: ["LinkedIn", "Instagram", "YouTube"],
     image: "/assets/services/social.png",
+    imageScale: 1.56,
   },
   {
     title: "Search Engine Optimization",
@@ -115,6 +118,7 @@ export const MARKETING_CARDS = [
     icon: "search" as const,
     tags: ["Technical SEO", "Keywords", "Local SEO"],
     image: "/assets/services/SEO.png",
+    imageScale: 1.78,
   },
   {
     title: "Content Marketing",
@@ -125,6 +129,7 @@ export const MARKETING_CARDS = [
     icon: "file-text" as const,
     tags: ["Strategy", "Blogs", "Video"],
     image: "/assets/services/content.png",
+    imageScale: 1.84,
   },
   {
     title: "Email Marketing",
@@ -135,6 +140,7 @@ export const MARKETING_CARDS = [
     icon: "mail" as const,
     tags: ["Automation", "Segmentation", "A/B Testing"],
     image: "/assets/services/email.png",
+    imageScale: 1.32,
   },
   {
     title: "Performance & Database Marketing",
@@ -145,6 +151,7 @@ export const MARKETING_CARDS = [
     icon: "database" as const,
     tags: ["CDP", "Attribution", "Analytics"],
     image: "/assets/services/performance and database.png",
+    imageScale: 1.88,
   },
 ] as const;
 
@@ -158,6 +165,7 @@ export const TECHNOLOGY_CARDS = [
     icon: "code" as const,
     tags: ["React / Next.js", "APIs", "Cloud-Native"],
     image: "/assets/services/Software enginerring.png",
+    imageScale: 1.24,
   },
   {
     title: "Custom Software Development",
@@ -168,6 +176,7 @@ export const TECHNOLOGY_CARDS = [
     icon: "settings" as const,
     tags: ["Automation", "Custom CRM", "Platforms"],
     image: "/assets/services/Custome software.png",
+    imageScale: 1.46,
   },
   {
     title: "Data Engineering",
@@ -178,6 +187,7 @@ export const TECHNOLOGY_CARDS = [
     icon: "database" as const,
     tags: ["ETL / ELT", "Warehousing", "Streaming"],
     image: "/assets/services/data enginerring.png",
+    imageScale: 1.48,
   },
   {
     title: "Graphic Designing",
@@ -188,6 +198,7 @@ export const TECHNOLOGY_CARDS = [
     icon: "palette" as const,
     tags: ["Brand Identity", "UI/UX", "Motion"],
     image: "/assets/services/graphic design.png",
+    imageScale: 1.38,
   },
   {
     title: "Mobile App Development",
@@ -198,6 +209,7 @@ export const TECHNOLOGY_CARDS = [
     icon: "smartphone" as const,
     tags: ["iOS & Android", "React Native", "Flutter"],
     image: "/assets/services/mobile app development.png",
+    imageScale: 1.58,
   },
   {
     title: "AI Solutions & Development",
@@ -208,6 +220,7 @@ export const TECHNOLOGY_CARDS = [
     icon: "brain" as const,
     tags: ["ML Models", "AI Chatbots", "NLP"],
     image: "/assets/services/AI Service.png",
+    imageScale: 1.26,
   },
 ] as const;
 

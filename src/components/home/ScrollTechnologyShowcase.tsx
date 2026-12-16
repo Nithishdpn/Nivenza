@@ -42,6 +42,7 @@ export function ScrollTechnologyShowcase() {
             description={card.description}
             href={card.href}
             image={card.image}
+            imageScale={card.imageScale}
             wideHorizontal={idx === TECHNOLOGY_CARDS.length - 1}
           />
         </div>
