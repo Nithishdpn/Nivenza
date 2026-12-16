@@ -5,6 +5,7 @@ import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { COMPANY_METRICS } from "@/data/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HeroDotGridBackground } from "@/components/home/HeroDotGridBackground";
 import { HeroTypingEffect } from "@/components/home/HeroTypingEffect";
 import { PartnerMarquee } from "@/components/home/PartnerMarquee";
@@ -157,6 +158,12 @@ export default function HomePage() {
         <HeroDotGridBackground />
 
         <div className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 text-center">
+          <div className="mb-6 sm:mb-7 flex justify-center">
+            <div className="inline-flex items-center justify-center rounded-full border border-slate-200/80 bg-white/80 px-5 py-2.5 backdrop-blur-md shadow-2xs dark:border-white/[0.1] dark:bg-[#151517]/75">
+              <BrandLogo className="h-9 sm:h-11 w-auto" priority />
+            </div>
+          </div>
+
           <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-medium tracking-[-0.042em] leading-[1.06] text-balance text-slate-950 dark:text-[#fafafa]">
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
               Digital Transformation
