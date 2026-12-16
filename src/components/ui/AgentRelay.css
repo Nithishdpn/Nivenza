@@ -77,7 +77,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  padding: 8px 12px 8px 8px;
+  padding: 10px 14px 10px 10px;
   color: inherit;
   background: var(--ar-card);
   border: 0;
@@ -92,7 +92,7 @@
 
 @media (min-width: 640px) {
   .agent-relay__option {
-    padding: 8px 16px 8px 9px;
+    padding: 11px 18px 11px 12px;
   }
 }
 
@@ -103,6 +103,14 @@
 .agent-relay__option[aria-checked="true"],
 .agent-relay__option[aria-expanded="true"] {
   background: color-mix(in srgb, var(--ar-card), var(--ar-tint) 11%);
+  padding-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .agent-relay__option[aria-expanded="true"] {
+    padding-top: 13px;
+    padding-bottom: 16px;
+  }
 }
 
 .agent-relay__option:focus-visible {
@@ -132,8 +140,8 @@
 .agent-relay__mark {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
   color: color-mix(in srgb, var(--ar-tint), var(--ar-fg) 18%);
   background: color-mix(in srgb, var(--ar-tint) 14%, #ffffff);
@@ -197,8 +205,8 @@
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease;
+    grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
 }
 
 .agent-relay__details[data-open="true"] {
@@ -208,12 +216,44 @@
 
 .agent-relay__details-inner {
   overflow: hidden;
-  padding-left: 48px;
+  padding-left: 50px;
 }
 
 @media (min-width: 640px) {
   .agent-relay__details-inner {
-    padding-left: 50px;
+    padding-left: 52px;
+  }
+}
+
+.agent-relay__hl {
+  background-color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ar-tint) 30%, transparent),
+    color-mix(in srgb, var(--ar-tint) 18%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  color: var(--ar-fg);
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 500;
+  transition: background-size 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(220ms + var(--ar-hl-order, 0) * 150ms);
+}
+
+.agent-relay__details[data-open="true"] .agent-relay__hl {
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-relay__hl {
+    background-size: 100% 100%;
+    transition: none;
   }
 }
 
@@ -225,6 +265,7 @@
     transition:
       background-color 0.24s,
       color 0.24s,
+      padding 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       scale 0.25s cubic-bezier(0.15, 0.8, 0.2, 1.3),
       opacity 0.2s;
   }

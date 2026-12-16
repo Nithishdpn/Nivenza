@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { ChevronDown } from "lucide-react";
@@ -13,11 +14,16 @@ import "./AgentRelay.css";
 
 const SEGMENTS = [0.36, 0.22, 0.11, 0.04];
 
+export interface RelayHighlightSegment {
+  text: string;
+  highlight?: boolean;
+}
+
 export interface RelayAgent {
   id: string;
   name: string;
   task?: string;
-  details?: string;
+  details?: string | RelayHighlightSegment[];
   color?: string;
   icon?: ReactNode;
   disabled?: boolean;
@@ -121,7 +127,7 @@ export function AgentRelay({
     centers: number[];
   }>(() => {
     const gap = Math.max(0, spacing);
-    const h = showTasks ? 56 : 46;
+    const h = showTasks ? 62 : 48;
     const step = h + gap;
     return {
       height: Math.max(1, agents.length * step - gap),
@@ -243,9 +249,8 @@ export function AgentRelay({
   const activePath = selectedIndex >= 0 ? wireFor(selectedIndex) : "";
   const styleFor = (agent: RelayAgent | null) =>
     ({
-      "--ar-tint":
-        colored && agent?.color ? agent.color : "var(--ar-fg)",
-    }) as React.CSSProperties;
+      "--ar-tint": colored && agent?.color ? agent.color : "var(--ar-fg)",
+    }) as CSSProperties;
 
   return (
     <div
@@ -327,6 +332,8 @@ export function AgentRelay({
       <div ref={listRef} className="agent-relay__list" style={{ gap }}>
         {agents.map((a, i) => {
           const active = selected?.id === a.id;
+          let hlCount = 0;
+
           return (
             <button
               type="button"
@@ -380,7 +387,7 @@ export function AgentRelay({
                   {a.icon ?? <DefaultMark index={i} />}
                 </span>
                 <span className="agent-relay__text">
-                  <span className="block text-[14.5px] sm:text-[16px] font-medium text-slate-950 dark:text-[#fafafa]">
+                  <span className="block text-[15px] sm:text-[17px] font-medium text-slate-950 dark:text-[#fafafa]">
                     {a.name}
                   </span>
                   {showTasks && a.task && (
@@ -405,8 +412,26 @@ export function AgentRelay({
                   data-open={active ? "true" : "false"}
                 >
                   <div className="agent-relay__details-inner">
-                    <p className="pt-2 pb-1 text-[12.5px] sm:text-[13.5px] leading-relaxed text-slate-600 dark:text-[#a4a4ab]">
-                      {a.details}
+                    <p className="pt-2.5 pb-1 text-[13px] sm:text-[14.5px] leading-[1.65] text-slate-600 dark:text-[#a4a4ab]">
+                      {Array.isArray(a.details)
+                        ? a.details.map((seg, idx) =>
+                            seg.highlight ? (
+                              <mark
+                                key={idx}
+                                className="agent-relay__hl"
+                                style={
+                                  {
+                                    "--ar-hl-order": hlCount++,
+                                  } as CSSProperties
+                                }
+                              >
+                                {seg.text}
+                              </mark>
+                            ) : (
+                              <span key={idx}>{seg.text}</span>
+                            )
+                          )
+                        : a.details}
                     </p>
                   </div>
                 </div>
