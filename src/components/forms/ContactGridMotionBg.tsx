@@ -12,7 +12,7 @@ const GridMotion = dynamic(() => import("@/components/ui/GridMotion"), {
 const subscribe = () => () => {};
 
 const CONTACT_CAROUSEL_TILES: GridMotionItem[] = [
-  "/assets/services/3d-software-engineering.jpg",
+  "/assets/services/Software enginerring.png",
   <div
     key="sla"
     className="flex h-full w-full flex-col justify-between p-3 text-left"
@@ -26,7 +26,7 @@ const CONTACT_CAROUSEL_TILES: GridMotionItem[] = [
       <div className="text-[10px] opacity-65">Direct lead engineer reply</div>
     </div>
   </div>,
-  "/assets/services/3d-ai-solutions.jpg",
+  "/assets/services/AI Service.png",
   "/assets/work_img/tantraa.png",
   <div
     key="discovery"
@@ -42,9 +42,9 @@ const CONTACT_CAROUSEL_TILES: GridMotionItem[] = [
       </div>
     </div>
   </div>,
-  "/assets/services/3d-seo-search.jpg",
+  "/assets/services/SEO.png",
   "/assets/work_img/fergusjames.jpg",
-  "/assets/services/3d-ppc-performance.jpg",
+  "/assets/services/ppc market.png",
   <div
     key="global"
     className="flex h-full w-full flex-col justify-between p-3 text-left"
@@ -58,7 +58,7 @@ const CONTACT_CAROUSEL_TILES: GridMotionItem[] = [
       <div className="text-[10px] opacity-65">Cloud, AI &amp; Growth Teams</div>
     </div>
   </div>,
-  "/assets/services/3d-email-marketing.jpg",
+  "/assets/services/email.png",
   "/assets/work_img/karunya ram.png",
 ];
 

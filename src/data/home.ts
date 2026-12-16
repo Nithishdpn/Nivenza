@@ -84,7 +84,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/mobile",
     icon: "smartphone" as const,
     tags: ["ASO", "Mobile Ads", "SMS"],
-    image: "/assets/services/3d-mobile-marketing.jpg",
+    image: "/assets/services/mobile markting.png",
   },
   {
     title: "PPC Marketing",
@@ -94,7 +94,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/ppc",
     icon: "mouse-pointer" as const,
     tags: ["Google Ads", "Meta Ads", "LinkedIn"],
-    image: "/assets/services/3d-ppc-performance.jpg",
+    image: "/assets/services/ppc market.png",
   },
   {
     title: "Social Media Marketing",
@@ -104,7 +104,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/social-media",
     icon: "megaphone" as const,
     tags: ["LinkedIn", "Instagram", "YouTube"],
-    image: "/assets/services/3d-social-content.jpg",
+    image: "/assets/services/social.png",
   },
   {
     title: "Search Engine Optimization",
@@ -114,7 +114,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/seo",
     icon: "search" as const,
     tags: ["Technical SEO", "Keywords", "Local SEO"],
-    image: "/assets/services/3d-seo-search.jpg",
+    image: "/assets/services/SEO.png",
   },
   {
     title: "Content Marketing",
@@ -124,7 +124,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/content",
     icon: "file-text" as const,
     tags: ["Strategy", "Blogs", "Video"],
-    image: "/assets/services/3d-content-marketing.jpg",
+    image: "/assets/services/content.png",
   },
   {
     title: "Email Marketing",
@@ -134,7 +134,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/email",
     icon: "mail" as const,
     tags: ["Automation", "Segmentation", "A/B Testing"],
-    image: "/assets/services/3d-email-marketing.jpg",
+    image: "/assets/services/email.png",
   },
   {
     title: "Performance & Database Marketing",
@@ -144,7 +144,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/performance",
     icon: "database" as const,
     tags: ["CDP", "Attribution", "Analytics"],
-    image: "/assets/services/3d-performance-marketing.jpg",
+    image: "/assets/services/performance and database.png",
   },
 ] as const;
 
@@ -157,7 +157,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/software-engineering",
     icon: "code" as const,
     tags: ["React / Next.js", "APIs", "Cloud-Native"],
-    image: "/assets/services/3d-software-engineering.jpg",
+    image: "/assets/services/Software enginerring.png",
   },
   {
     title: "Custom Software Development",
@@ -167,7 +167,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/custom-software-development",
     icon: "settings" as const,
     tags: ["Automation", "Custom CRM", "Platforms"],
-    image: "/assets/services/3d-custom-software.jpg",
+    image: "/assets/services/Custome software.png",
   },
   {
     title: "Data Engineering",
@@ -177,7 +177,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/data-engineering",
     icon: "database" as const,
     tags: ["ETL / ELT", "Warehousing", "Streaming"],
-    image: "/assets/services/3d-data-engineering.jpg",
+    image: "/assets/services/data enginerring.png",
   },
   {
     title: "Graphic Designing",
@@ -187,7 +187,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/graphic-designing",
     icon: "palette" as const,
     tags: ["Brand Identity", "UI/UX", "Motion"],
-    image: "/assets/services/3d-graphic-design.jpg",
+    image: "/assets/services/graphic design.png",
   },
   {
     title: "Mobile App Development",
@@ -197,7 +197,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/mobile-app-development",
     icon: "smartphone" as const,
     tags: ["iOS & Android", "React Native", "Flutter"],
-    image: "/assets/services/3d-mobile-app.jpg",
+    image: "/assets/services/mobile app development.png",
   },
   {
     title: "AI Solutions & Development",
@@ -207,7 +207,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/ai-solutions-development",
     icon: "brain" as const,
     tags: ["ML Models", "AI Chatbots", "NLP"],
-    image: "/assets/services/3d-ai-solutions.jpg",
+    image: "/assets/services/AI Service.png",
   },
 ] as const;
 

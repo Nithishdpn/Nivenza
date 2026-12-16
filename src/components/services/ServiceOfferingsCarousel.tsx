@@ -18,19 +18,19 @@ interface ServiceOfferingsCarouselProps {
 }
 
 const SLUG_ARTWORK: Record<string, string> = {
-  "software-engineering": "/assets/services/3d-software-engineering.jpg",
-  "custom-software-development": "/assets/services/3d-custom-software.jpg",
-  "ai-solutions-development": "/assets/services/3d-ai-solutions.jpg",
-  "data-engineering": "/assets/services/3d-data-engineering.jpg",
-  "mobile-app-development": "/assets/services/3d-mobile-app.jpg",
-  "graphic-designing": "/assets/services/3d-graphic-design.jpg",
-  seo: "/assets/services/3d-seo-search.jpg",
-  content: "/assets/services/3d-content-marketing.jpg",
-  ppc: "/assets/services/3d-ppc-performance.jpg",
-  performance: "/assets/services/3d-performance-marketing.jpg",
-  "social-media": "/assets/services/3d-social-content.jpg",
-  email: "/assets/services/3d-email-marketing.jpg",
-  mobile: "/assets/services/3d-mobile-marketing.jpg",
+  "software-engineering": "/assets/services/Software enginerring.png",
+  "custom-software-development": "/assets/services/Custome software.png",
+  "ai-solutions-development": "/assets/services/AI Service.png",
+  "data-engineering": "/assets/services/data enginerring.png",
+  "mobile-app-development": "/assets/services/mobile app development.png",
+  "graphic-designing": "/assets/services/graphic design.png",
+  seo: "/assets/services/SEO.png",
+  content: "/assets/services/content.png",
+  ppc: "/assets/services/ppc market.png",
+  performance: "/assets/services/performance and database.png",
+  "social-media": "/assets/services/social.png",
+  email: "/assets/services/email.png",
+  mobile: "/assets/services/mobile markting.png",
 };
 
 const SLOT_ICONS: readonly LucideIcon[] = [
@@ -87,14 +87,14 @@ function OfferingCarouselCard({
       className={`group relative flex w-[310px] sm:w-[410px] lg:w-[440px] shrink-0 flex-col justify-between overflow-hidden rounded-[22px] border p-2 shadow-[0_6px_18px_rgba(0,0,0,0.067)] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-1 hover:shadow-[0_6px_32px_rgba(0,0,0,0.13)] dark:hover:bg-[#19191d] dark:hover:shadow-[0_6px_32px_rgba(0,0,0,0.28),inset_0_0_0_1px_rgba(255,255,255,0.18)] ${cardSurface}`}
     >
       {/* Recessed ReactBits dark editorial preview header */}
-      <div className="relative h-36 sm:h-40 w-full overflow-hidden rounded-[16px] border border-slate-900/[0.08] bg-[#0b0b0c] p-4 dark:border-white/[0.075]">
+      <div className="relative h-36 sm:h-40 w-full overflow-hidden rounded-[16px] border border-slate-900/[0.08] bg-[#111111] p-4 dark:border-white/[0.075]">
         <Image
           src={artwork}
           alt={isDuplicate ? "" : item.title}
           width={640}
-          height={360}
+          height={640}
           loading="lazy"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-50"
+          className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center opacity-45 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-60"
         />
         <div
           aria-hidden="true"
@@ -180,14 +180,14 @@ function MobileOfferingCard({
       className={`group flex min-w-0 flex-col justify-between overflow-hidden rounded-[16px] border p-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.06)] ${cardSurface}`}
     >
       {/* Compact Recessed Dark Header preserving ReactBits identity */}
-      <div className="relative overflow-hidden rounded-[12px] border border-slate-900/[0.08] bg-[#0b0b0c] px-2.5 py-2 dark:border-white/[0.075]">
+      <div className="relative overflow-hidden rounded-[12px] border border-slate-900/[0.08] bg-[#111111] px-2.5 py-2 dark:border-white/[0.075]">
         <Image
           src={artwork}
           alt={item.title}
           width={320}
-          height={180}
+          height={320}
           loading="lazy"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
+          className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center opacity-35"
         />
         <div
           aria-hidden="true"
@@ -255,8 +255,8 @@ export function ServiceOfferingsCarousel({
   const artwork =
     SLUG_ARTWORK[slug] ??
     (category === "technology"
-      ? "/assets/services/3d-software-engineering.jpg"
-      : "/assets/services/3d-seo-search.jpg");
+      ? "/assets/services/Software enginerring.png"
+      : "/assets/services/SEO.png");
 
   const splitIdx = Math.max(1, Math.floor(offerings.length / 2));
   const rowOne = offerings.map((item, idx) => ({ item, index: idx }));

@@ -31,7 +31,7 @@ const MOBILE_APP_UI_TILES: GridMotionItem[] = [
   </div>,
 
   // 2. Mobile Device Mockup Artwork
-  "/assets/services/3d-mobile-app.jpg",
+  "/assets/services/mobile app development.png",
 
   // 3. App Launcher Icon Grid (App Logos Screen)
   <div

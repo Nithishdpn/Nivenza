@@ -124,10 +124,10 @@ export default function CareersPage() {
             </p>
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3.5">
               <Link
-                href="#apply"
+                href="#open-positions"
                 className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-slate-950 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-[#fafafa] dark:text-[#0b0b0c] dark:hover:bg-white"
               >
-                Send Your Resume
+                View Open Positions
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link

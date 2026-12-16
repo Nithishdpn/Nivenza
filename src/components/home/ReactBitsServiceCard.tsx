@@ -20,24 +20,24 @@ export function ReactBitsServiceCard({
 }: ReactBitsServiceCardProps) {
   const previewStage = (
     <div
-      className={`relative overflow-hidden rounded-[12px] sm:rounded-[16px] border border-slate-900/[0.08] bg-[#0b0b0c] dark:border-white/[0.075] dark:bg-[#0b0b0c] ${
+      className={`relative flex items-center justify-center overflow-hidden rounded-[12px] sm:rounded-[16px] border border-slate-900/[0.08] bg-[#111111] dark:border-white/[0.06] dark:bg-[#111111] ${
         wideHorizontal
-          ? "h-28 sm:h-52 lg:h-56 lg:w-[54%] shrink-0"
-          : "h-28 sm:h-52 w-full"
+          ? "h-32 sm:h-52 lg:h-56 lg:w-[54%] shrink-0"
+          : "h-32 sm:h-52 w-full"
       }`}
     >
       <Image
         src={image}
         alt={title}
         width={800}
-        height={450}
-        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        height={800}
+        className="h-full w-full object-contain object-center p-1 sm:p-2 scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.18]"
       />
 
-      {/* Bottom dissolve inside recessed preview stage */}
+      {/* Subtle bottom vignette blending cleanly with card body */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 sm:h-10 bg-gradient-to-t from-[#0b0b0c]/85 via-[#0b0b0c]/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 sm:h-8 bg-gradient-to-t from-[#111111]/70 via-transparent to-transparent"
       />
     </div>
   );

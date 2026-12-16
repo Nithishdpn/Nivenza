@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
@@ -37,30 +36,36 @@ const ALL_OPENINGS: CareerOpening[] = (openingsJson.openings ?? []).filter(
 
 export function CareersOpeningsSection() {
   const [selectedJob, setSelectedJob] = useState<CareerOpening | null>(null);
-  const [formPosition, setFormPosition] = useState<string>(
-    ALL_OPENINGS[0]?.role ?? "General Application"
-  );
+  const [showApplyForm, setShowApplyForm] = useState(false);
 
   const positionOptions = ALL_OPENINGS.map((job) => job.role);
 
   const handleSelectOpening = (job: CareerOpening) => {
-    setSelectedJob((prev) => (prev?.id === job.id ? null : job));
-    setFormPosition(job.role);
+    setSelectedJob((prev) => {
+      const next = prev?.id === job.id ? null : job;
+      return next;
+    });
+    setShowApplyForm(false);
   };
 
-  const handleApplyForSelected = (job: CareerOpening) => {
-    setFormPosition(job.role);
-    const applyEl = document.getElementById("apply");
-    if (applyEl) {
-      const top = applyEl.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
+  const handleApplyForSelected = () => {
+    setShowApplyForm(true);
+    window.setTimeout(() => {
+      const applyEl = document.getElementById("apply");
+      if (applyEl) {
+        const top = applyEl.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }, 60);
   };
 
   return (
     <>
       {/* Open Positions — Clean text-only SpotlightCards (no images for positions) */}
-      <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <section
+        id="open-positions"
+        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-8 pb-20 sm:py-10 sm:pb-20 scroll-mt-24"
+      >
         <div className="reactbits-dot-surface relative overflow-hidden rounded-[22px] border border-purple-200/70 bg-white/75 p-6 sm:p-10 dark:border-transparent dark:bg-[#0b0b0c] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075)]">
           <div className="relative z-10 text-center max-w-2xl mx-auto mb-10">
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
@@ -70,7 +75,7 @@ export function CareersOpeningsSection() {
               Open Positions
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[#a4a4ab]">
-              Click any opening below to review full role details and apply
+              Click any opening below to inspect the full role details and apply
               directly.
             </p>
           </div>
@@ -84,13 +89,7 @@ export function CareersOpeningsSection() {
                 We don&apos;t have any open positions at the moment, but
                 we&apos;re always interested in connecting with talented people.
               </p>
-              <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
-                <Link
-                  href="#apply"
-                  className="rounded-[12px] bg-slate-950 px-6 py-3 text-sm font-medium text-white hover:bg-slate-800 dark:bg-[#fafafa] dark:text-[#0b0b0c] dark:hover:bg-white"
-                >
-                  Send Your Resume
-                </Link>
+              <div className="mt-7 flex justify-center">
                 <a
                   href={`mailto:${SITE_CONFIG.email}?subject=Career%20Inquiry%20-%20PJN%20Technologies`}
                   className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-[#151517] dark:text-slate-200 dark:hover:bg-[#19191d]"
@@ -219,7 +218,10 @@ export function CareersOpeningsSection() {
                         <button
                           type="button"
                           suppressHydrationWarning
-                          onClick={() => setSelectedJob(null)}
+                          onClick={() => {
+                            setSelectedJob(null);
+                            setShowApplyForm(false);
+                          }}
                           aria-label="Close role details"
                           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:border-white/15 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
                         >
@@ -260,15 +262,29 @@ export function CareersOpeningsSection() {
 
                       <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4 dark:border-white/[0.08]">
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a4a4ab]">
-                          Selected below in the application form:{" "}
-                          <strong className="text-slate-900 dark:text-[#fafafa]">
-                            {selectedJob.role}
-                          </strong>
+                          {showApplyForm ? (
+                            <>
+                              Application form open below for{" "}
+                              <strong className="text-slate-900 dark:text-[#fafafa]">
+                                {selectedJob.role}
+                              </strong>
+                              .
+                            </>
+                          ) : (
+                            <>
+                              Ready to apply for{" "}
+                              <strong className="text-slate-900 dark:text-[#fafafa]">
+                                {selectedJob.role}
+                              </strong>
+                              ?
+                            </>
+                          )}
                         </p>
                         <button
                           type="button"
+                          data-apply-role-btn
                           suppressHydrationWarning
-                          onClick={() => handleApplyForSelected(selectedJob)}
+                          onClick={handleApplyForSelected}
                           className="inline-flex items-center gap-2 rounded-[12px] bg-slate-950 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-[#fafafa] dark:text-[#0b0b0c] dark:hover:bg-white"
                         >
                           Apply for {selectedJob.role}
@@ -284,33 +300,47 @@ export function CareersOpeningsSection() {
         </div>
       </section>
 
-      {/* Careers Application Form inside Dotted ReactBits Frame */}
-      <section
-        id="apply"
-        className="mx-auto max-w-3xl px-4 sm:px-6 pt-4 pb-20 scroll-mt-24"
-      >
-        <div className="rounded-[22px] border border-purple-200/80 bg-white/95 p-2 shadow-[0_10px_36px_rgba(15,23,42,0.08)] dark:border-transparent dark:bg-[#151517] dark:shadow-[0_10px_40px_rgba(0,0,0,0.4),inset_0_0_0_1px_rgba(255,255,255,0.075)]">
-          <div className="reactbits-dot-surface relative overflow-hidden rounded-[16px] border border-slate-900/[0.07] bg-white/90 p-5 sm:p-8 dark:border-white/[0.075] dark:bg-[#0b0b0c]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_45%,rgba(255,255,255,0.82)_100%)] dark:bg-[radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_42%,rgba(11,11,12,0.86)_100%)]"
-            />
-            <div className="relative z-10">
-              <ContactForm
-                mode="careers"
-                heading={
-                  selectedJob
-                    ? `Apply for ${selectedJob.role}`
-                    : "Send Your Resume"
-                }
-                submitLabel="Submit Application"
-                selectedPosition={formPosition}
-                positionOptions={positionOptions}
+      {/* Careers Application Form — hidden unless user selects a job opening AND clicks the Apply button */}
+      {selectedJob && showApplyForm && (
+        <section
+          id="apply"
+          className="mx-auto max-w-3xl px-4 sm:px-6 pt-2 pb-20 scroll-mt-24 animate-fade-up"
+        >
+          <div className="rounded-[22px] border border-purple-200/80 bg-white/95 p-2 shadow-[0_10px_36px_rgba(15,23,42,0.08)] dark:border-transparent dark:bg-[#151517] dark:shadow-[0_10px_40px_rgba(0,0,0,0.4),inset_0_0_0_1px_rgba(255,255,255,0.075)]">
+            <div className="reactbits-dot-surface relative overflow-hidden rounded-[16px] border border-slate-900/[0.07] bg-white/90 p-5 sm:p-8 dark:border-white/[0.075] dark:bg-[#0b0b0c]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_45%,rgba(255,255,255,0.82)_100%)] dark:bg-[radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_42%,rgba(11,11,12,0.86)_100%)]"
               />
+              <div className="relative z-10">
+                <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-200/70 pb-3.5 dark:border-white/[0.08]">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-purple-700 dark:text-purple-300">
+                    Role Application &bull; {selectedJob.department}
+                  </span>
+                  <button
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={() => setShowApplyForm(false)}
+                    aria-label="Close application form"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Close</span>
+                  </button>
+                </div>
+
+                <ContactForm
+                  mode="careers"
+                  heading={`Apply for ${selectedJob.role}`}
+                  submitLabel="Submit Application"
+                  selectedPosition={selectedJob.role}
+                  positionOptions={positionOptions}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }
