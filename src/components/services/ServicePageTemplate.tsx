@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import type { ServicePageData } from "@/data/services";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -146,10 +146,6 @@ export function ServicePageTemplate({ data }: ServicePageTemplateProps) {
               : "pt-16 pb-14 md:pt-20"
           }`}
         >
-          <p className="mb-4 inline-flex items-center gap-2 rounded-[10px] border border-slate-200/90 bg-white/90 px-3 py-1.5 font-mono text-[12px] font-medium uppercase tracking-wider text-slate-700 shadow-2xs backdrop-blur-sm dark:border-white/12 dark:bg-[#151517]/90 dark:text-[#fafafa]">
-            <Sparkles className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
-            <span>{data.category} Services</span>
-          </p>
           <h1 className="text-[38px] sm:text-[50px] lg:text-[58px] font-medium tracking-[-0.042em] leading-[1.06] text-balance text-slate-950 dark:text-[#fafafa]">
             {isDataEngineering ? (
               <span>{data.name}</span>

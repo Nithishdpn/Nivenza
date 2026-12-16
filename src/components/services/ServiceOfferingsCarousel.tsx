@@ -18,19 +18,19 @@ interface ServiceOfferingsCarouselProps {
 }
 
 const SLUG_ARTWORK: Record<string, string> = {
-  "software-engineering": "/assets/services/tech-software.jpg",
-  "custom-software-development": "/assets/services/tech-software.jpg",
-  "ai-solutions-development": "/assets/services/tech-ai-data.jpg",
-  "data-engineering": "/assets/services/tech-ai-data.jpg",
-  "mobile-app-development": "/assets/services/tech-mobile-design.jpg",
-  "graphic-designing": "/assets/services/tech-mobile-design.jpg",
-  seo: "/assets/services/mkt-seo-content.jpg",
-  content: "/assets/services/mkt-seo-content.jpg",
-  ppc: "/assets/services/mkt-ppc-perf.jpg",
-  performance: "/assets/services/mkt-ppc-perf.jpg",
-  "social-media": "/assets/services/mkt-social-email.jpg",
-  email: "/assets/services/mkt-social-email.jpg",
-  mobile: "/assets/services/tech-mobile-design.jpg",
+  "software-engineering": "/assets/services/3d-software-engineering.jpg",
+  "custom-software-development": "/assets/services/3d-custom-software.jpg",
+  "ai-solutions-development": "/assets/services/3d-ai-solutions.jpg",
+  "data-engineering": "/assets/services/3d-data-engineering.jpg",
+  "mobile-app-development": "/assets/services/3d-mobile-app.jpg",
+  "graphic-designing": "/assets/services/3d-graphic-design.jpg",
+  seo: "/assets/services/3d-seo-search.jpg",
+  content: "/assets/services/3d-content-marketing.jpg",
+  ppc: "/assets/services/3d-ppc-performance.jpg",
+  performance: "/assets/services/3d-performance-marketing.jpg",
+  "social-media": "/assets/services/3d-social-content.jpg",
+  email: "/assets/services/3d-email-marketing.jpg",
+  mobile: "/assets/services/3d-mobile-marketing.jpg",
 };
 
 const SLOT_ICONS: readonly LucideIcon[] = [
@@ -255,8 +255,8 @@ export function ServiceOfferingsCarousel({
   const artwork =
     SLUG_ARTWORK[slug] ??
     (category === "technology"
-      ? "/assets/services/tech-software.jpg"
-      : "/assets/services/mkt-seo-content.jpg");
+      ? "/assets/services/3d-software-engineering.jpg"
+      : "/assets/services/3d-seo-search.jpg");
 
   const splitIdx = Math.max(1, Math.floor(offerings.length / 2));
   const rowOne = offerings.map((item, idx) => ({ item, index: idx }));

@@ -55,27 +55,21 @@ const WHY_WORK_WITH_US = [
     description:
       "We trust team members to take responsibility for real architecture, design, and client outcomes—not just isolated tickets.",
     icon: Compass,
-    image: "/assets/services/tech-software.jpg",
-    leftPeek: "/assets/services/tech-ai-data.jpg",
-    rightPeek: "/assets/services/mkt-seo-content.jpg",
+    image: "/assets/services/3d-careers-ownership.jpg",
   },
   {
     title: "Engineering & Design Craft",
     description:
       "Code reviews, CI pipelines, clean interfaces, and pragmatic technical standards keep quality central to how we ship.",
     icon: Code2,
-    image: "/assets/services/tech-mobile-design.jpg",
-    leftPeek: "/assets/services/tech-software.jpg",
-    rightPeek: "/assets/services/tech-ai-data.jpg",
+    image: "/assets/services/3d-careers-craft.jpg",
   },
   {
     title: "Outcome Over Output",
     description:
       "We measure success by measurable impact for the businesses we partner with rather than vanity activity.",
     icon: Sparkles,
-    image: "/assets/services/tech-ai-data.jpg",
-    leftPeek: "/assets/services/mkt-ppc-perf.jpg",
-    rightPeek: "/assets/services/mkt-social-email.jpg",
+    image: "/assets/services/3d-careers-outcome.jpg",
   },
 ];
 
@@ -171,46 +165,18 @@ export default function CareersPage() {
                   key={item.title}
                   className="group flex h-full flex-col justify-between rounded-[22px] p-1.5 transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-[16px] border border-slate-900/[0.08] bg-[#0b0b0c] px-3 pt-4 pb-3 dark:border-white/[0.075]">
-                    <div className="relative flex h-full w-full items-center justify-center">
-                      <div
-                        aria-hidden="true"
-                        className="absolute left-2 h-[76%] w-[44%] overflow-hidden rounded-[14px] border border-white/[0.075] bg-[#151517] opacity-55 transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:opacity-75"
-                      >
-                        <Image
-                          src={item.leftPeek}
-                          alt=""
-                          width={400}
-                          height={225}
-                          className="h-full w-full object-cover object-left"
-                        />
-                      </div>
-                      <div
-                        aria-hidden="true"
-                        className="absolute right-2 h-[76%] w-[44%] overflow-hidden rounded-[14px] border border-white/[0.075] bg-[#151517] opacity-55 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:opacity-75"
-                      >
-                        <Image
-                          src={item.rightPeek}
-                          alt=""
-                          width={400}
-                          height={225}
-                          className="h-full w-full object-cover object-right"
-                        />
-                      </div>
-                      <div className="relative z-10 h-[92%] w-[74%] overflow-hidden rounded-[14px] border border-white/[0.14] bg-[#09090b] shadow-[0_6px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-[1.02]">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          width={640}
-                          height={360}
-                          className="h-full w-full object-contain object-center"
-                        />
-                      </div>
-                    </div>
+                  <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-[16px] border border-slate-900/[0.08] bg-[#0b0b0c] dark:border-white/[0.075]">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      width={800}
+                      height={450}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
 
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#0b0b0c] via-[#0b0b0c]/45 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#0b0b0c]/85 via-[#0b0b0c]/30 to-transparent"
                     />
                   </div>
 

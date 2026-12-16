@@ -43,8 +43,6 @@ export function ScrollMarketingShowcase() {
             description={card.description}
             href={card.href}
             image={card.image}
-            leftPeek={card.leftPeek}
-            rightPeek={card.rightPeek}
           />
         </div>
       ))}

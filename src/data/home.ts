@@ -85,8 +85,6 @@ export const MARKETING_CARDS = [
     icon: "smartphone" as const,
     tags: ["ASO", "Mobile Ads", "SMS"],
     image: "/assets/services/3d-mobile-marketing.jpg",
-    leftPeek: "/assets/services/tech-mobile-design.jpg",
-    rightPeek: "/assets/services/3d-social-content.jpg",
   },
   {
     title: "PPC Marketing",
@@ -97,8 +95,6 @@ export const MARKETING_CARDS = [
     icon: "mouse-pointer" as const,
     tags: ["Google Ads", "Meta Ads", "LinkedIn"],
     image: "/assets/services/3d-ppc-performance.jpg",
-    leftPeek: "/assets/services/3d-seo-search.jpg",
-    rightPeek: "/assets/services/3d-mobile-marketing.jpg",
   },
   {
     title: "Social Media Marketing",
@@ -109,8 +105,6 @@ export const MARKETING_CARDS = [
     icon: "megaphone" as const,
     tags: ["LinkedIn", "Instagram", "YouTube"],
     image: "/assets/services/3d-social-content.jpg",
-    leftPeek: "/assets/services/3d-mobile-marketing.jpg",
-    rightPeek: "/assets/services/3d-seo-search.jpg",
   },
   {
     title: "Search Engine Optimization",
@@ -121,8 +115,6 @@ export const MARKETING_CARDS = [
     icon: "search" as const,
     tags: ["Technical SEO", "Keywords", "Local SEO"],
     image: "/assets/services/3d-seo-search.jpg",
-    leftPeek: "/assets/services/3d-ppc-performance.jpg",
-    rightPeek: "/assets/services/3d-data-engineering.jpg",
   },
   {
     title: "Content Marketing",
@@ -132,9 +124,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/content",
     icon: "file-text" as const,
     tags: ["Strategy", "Blogs", "Video"],
-    image: "/assets/services/3d-graphic-design.jpg",
-    leftPeek: "/assets/services/3d-social-content.jpg",
-    rightPeek: "/assets/services/3d-seo-search.jpg",
+    image: "/assets/services/3d-content-marketing.jpg",
   },
   {
     title: "Email Marketing",
@@ -144,9 +134,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/email",
     icon: "mail" as const,
     tags: ["Automation", "Segmentation", "A/B Testing"],
-    image: "/assets/services/3d-social-content.jpg",
-    leftPeek: "/assets/services/3d-mobile-marketing.jpg",
-    rightPeek: "/assets/services/3d-ppc-performance.jpg",
+    image: "/assets/services/3d-email-marketing.jpg",
   },
   {
     title: "Performance & Database Marketing",
@@ -156,9 +144,7 @@ export const MARKETING_CARDS = [
     href: "/marketing/performance",
     icon: "database" as const,
     tags: ["CDP", "Attribution", "Analytics"],
-    image: "/assets/services/3d-data-engineering.jpg",
-    leftPeek: "/assets/services/3d-ppc-performance.jpg",
-    rightPeek: "/assets/services/tech-ai-data.jpg",
+    image: "/assets/services/3d-performance-marketing.jpg",
   },
 ] as const;
 
@@ -171,9 +157,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/software-engineering",
     icon: "code" as const,
     tags: ["React / Next.js", "APIs", "Cloud-Native"],
-    image: "/assets/services/tech-software.jpg",
-    leftPeek: "/assets/services/3d-data-engineering.jpg",
-    rightPeek: "/assets/services/tech-ai-data.jpg",
+    image: "/assets/services/3d-software-engineering.jpg",
   },
   {
     title: "Custom Software Development",
@@ -183,9 +167,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/custom-software-development",
     icon: "settings" as const,
     tags: ["Automation", "Custom CRM", "Platforms"],
-    image: "/assets/services/mkt-social-email.jpg",
-    leftPeek: "/assets/services/tech-software.jpg",
-    rightPeek: "/assets/services/3d-data-engineering.jpg",
+    image: "/assets/services/3d-custom-software.jpg",
   },
   {
     title: "Data Engineering",
@@ -196,8 +178,6 @@ export const TECHNOLOGY_CARDS = [
     icon: "database" as const,
     tags: ["ETL / ELT", "Warehousing", "Streaming"],
     image: "/assets/services/3d-data-engineering.jpg",
-    leftPeek: "/assets/services/tech-ai-data.jpg",
-    rightPeek: "/assets/services/tech-software.jpg",
   },
   {
     title: "Graphic Designing",
@@ -208,8 +188,6 @@ export const TECHNOLOGY_CARDS = [
     icon: "palette" as const,
     tags: ["Brand Identity", "UI/UX", "Motion"],
     image: "/assets/services/3d-graphic-design.jpg",
-    leftPeek: "/assets/services/3d-data-engineering.jpg",
-    rightPeek: "/assets/services/tech-mobile-design.jpg",
   },
   {
     title: "Mobile App Development",
@@ -219,9 +197,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/mobile-app-development",
     icon: "smartphone" as const,
     tags: ["iOS & Android", "React Native", "Flutter"],
-    image: "/assets/services/tech-mobile-design.jpg",
-    leftPeek: "/assets/services/3d-graphic-design.jpg",
-    rightPeek: "/assets/services/3d-mobile-marketing.jpg",
+    image: "/assets/services/3d-mobile-app.jpg",
   },
   {
     title: "AI Solutions & Development",
@@ -231,9 +207,7 @@ export const TECHNOLOGY_CARDS = [
     href: "/technology/ai-solutions-development",
     icon: "brain" as const,
     tags: ["ML Models", "AI Chatbots", "NLP"],
-    image: "/assets/services/tech-ai-data.jpg",
-    leftPeek: "/assets/services/3d-data-engineering.jpg",
-    rightPeek: "/assets/services/3d-seo-search.jpg",
+    image: "/assets/services/3d-ai-solutions.jpg",
   },
 ] as const;
 
