@@ -23,11 +23,11 @@ interface PillMetrics {
 function resolveRouteActiveHref(pathname: string, homeSection: string): string | null {
   const lower = pathname.toLowerCase();
   if (lower === "/") return homeSection;
-  if (lower.startsWith("/technology")) return "/#technology-services";
-  if (lower.startsWith("/marketing")) return "/#services";
+  if (lower.startsWith("/technology") || lower.startsWith("/marketing")) {
+    return "/#services";
+  }
   if (lower.startsWith("/work") || lower.startsWith("/case-study")) return "/work";
   if (lower.startsWith("/company")) return "/Company";
-  if (lower.startsWith("/careers")) return "/careers";
   if (lower.startsWith("/contact")) return "/Contact";
   return null;
 }
@@ -78,9 +78,11 @@ export function Navbar() {
     const syncHash = () => {
       if (window.location.pathname !== "/") return;
       const hash = window.location.hash;
-      if (hash === "#technology-services") {
-        setHomeSection("/#technology-services");
-      } else if (hash === "#services" || hash === "#marketing-services") {
+      if (
+        hash === "#services" ||
+        hash === "#technology-services" ||
+        hash === "#marketing-services"
+      ) {
         setHomeSection("/#services");
       } else {
         setHomeSection("/");
@@ -118,13 +120,11 @@ export function Navbar() {
       };
       const probeY = y + 180;
 
-      if (probeY >= docTop("marketing-services")) {
-        setHomeSection((prev) => (prev === "/#services" ? prev : "/#services"));
-      } else if (probeY >= docTop("technology-services")) {
-        setHomeSection((prev) =>
-          prev === "/#technology-services" ? prev : "/#technology-services"
-        );
-      } else if (probeY >= docTop("services")) {
+      if (
+        probeY >= docTop("marketing-services") ||
+        probeY >= docTop("technology-services") ||
+        probeY >= docTop("services")
+      ) {
         setHomeSection((prev) => (prev === "/#services" ? prev : "/#services"));
       } else {
         setHomeSection((prev) => (prev === "/" ? prev : "/"));

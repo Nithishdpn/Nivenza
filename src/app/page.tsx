@@ -159,9 +159,7 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 text-center">
           <div className="mb-6 sm:mb-7 flex justify-center">
-            <div className="inline-flex items-center justify-center rounded-full border border-slate-200/80 bg-white/80 px-5 py-2.5 backdrop-blur-md shadow-2xs dark:border-white/[0.1] dark:bg-[#151517]/75">
-              <BrandLogo className="h-9 sm:h-11 w-auto" priority />
-            </div>
+            <BrandLogo className="h-11 sm:h-14 w-auto" priority />
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-medium tracking-[-0.042em] leading-[1.06] text-balance text-slate-950 dark:text-[#fafafa]">
@@ -199,7 +197,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Unified Full-Screen Dotted Canvas: Partners -> Shaping Tomorrow's Technology -> Services intro */}
+      {/* Unified Full-Screen Dotted Canvas: Partners -> Footer */}
       <div
         data-dotted-ecosystem-band
         className="relative w-full overflow-x-clip"
@@ -210,9 +208,9 @@ export default function HomePage() {
           className="reactbits-dot-surface pointer-events-none absolute inset-0"
           style={{
             maskImage:
-              "linear-gradient(to bottom, transparent 0%, black 4%, black 85%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0px, black 80px, black calc(100% - 32px), transparent 100%)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, black 4%, black 85%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0px, black 80px, black calc(100% - 32px), transparent 100%)",
           }}
         />
 
@@ -292,7 +290,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Services Header — Dotted field continues through intro copy and fades cleanly out below */}
+        {/* Services Header */}
         <section
           id="services"
           className="relative z-10 scroll-mt-24 mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24"
@@ -323,13 +321,12 @@ export default function HomePage() {
             </div>
           </ScrollSectionReveal>
         </section>
-      </div>
 
-      {/* Service Offerings Bento Grid (below faded dotted band) */}
-      <section
-        aria-label="Service offerings"
-        className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-2 pb-14 sm:pt-4 sm:pb-[78px]"
-      >
+        {/* Service Offerings Bento Grid */}
+        <section
+          aria-label="Service offerings"
+          className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-2 pb-14 sm:pt-4 sm:pb-[78px]"
+        >
         {/* Technology Services */}
         <div id="technology-services" className="scroll-mt-24">
           <div className="flex items-center justify-between gap-4 mb-8">
@@ -365,58 +362,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Client Reviews — ReactBits-inspired 2-row moving people review wall */}
-      <section
-        id="testimonials"
-        className="mx-auto max-w-[2112px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
-      >
-        <ScrollSectionReveal className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
-            Client Stories
-          </p>
-          <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
-            Trusted by{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
-              ambitious teams
-            </span>
-          </h2>
-        </ScrollSectionReveal>
+        {/* Client Reviews — ReactBits-inspired 2-row moving people review wall */}
+        <section
+          id="testimonials"
+          className="relative z-10 mx-auto max-w-[2112px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
+        >
+          <ScrollSectionReveal className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
+              Client Stories
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
+              Trusted by{" "}
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
+                ambitious teams
+              </span>
+            </h2>
+          </ScrollSectionReveal>
 
-        <AnimatedTestimonials />
-      </section>
+          <AnimatedTestimonials />
+        </section>
 
-      {/* FAQ Section — Interactive expandable accordion */}
-      <section
-        id="faq"
-        className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
-      >
-        <ScrollSectionReveal className="text-center mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
-            FAQ
-          </p>
-          <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
-            Common Questions
-          </h2>
-        </ScrollSectionReveal>
+        {/* FAQ Section — Interactive expandable accordion */}
+        <section
+          id="faq"
+          className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
+        >
+          <ScrollSectionReveal className="text-center mb-10">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-[#a4a4ab]">
+              FAQ
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
+              Common Questions
+            </h2>
+          </ScrollSectionReveal>
 
-        <FaqAccordion />
-      </section>
+          <FaqAccordion />
+        </section>
 
-      {/* Bottom Consultation CTA */}
-      <section
-        id="contact"
-        className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-24 pt-4"
-      >
-        <HomeSpotlightCard className="rounded-[22px] p-8 sm:p-12 text-center">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-            Let&apos;s build something great
-          </h2>
-          <p className="mt-3 mb-7 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Share your email and we&apos;ll follow up with a clear roadmap.
-          </p>
-          <ConsultCtaForm />
-        </HomeSpotlightCard>
-      </section>
+        {/* Bottom Consultation CTA */}
+        <section
+          id="contact"
+          className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-24 pt-4"
+        >
+          <HomeSpotlightCard className="rounded-[22px] p-8 sm:p-12 text-center">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+              Let&apos;s build something great
+            </h2>
+            <p className="mt-3 mb-7 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Share your email and we&apos;ll follow up with a clear roadmap.
+            </p>
+            <ConsultCtaForm />
+          </HomeSpotlightCard>
+        </section>
+      </div>
     </>
   );
 }

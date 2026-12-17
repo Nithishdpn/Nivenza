@@ -178,7 +178,7 @@ export function MobileAppHeroBg() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_20%,rgba(59,130,246,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_75%_60%_at_50%_20%,rgba(99,102,241,0.16),transparent_70%)]" />
 
       {/* Diagonal parallax app-UI screen wall */}
-      <div className="absolute inset-0 opacity-45 dark:opacity-50">
+      <div className="absolute inset-0 opacity-75 dark:opacity-80">
         <GridMotion
           items={MOBILE_APP_UI_TILES}
           rows={4}
@@ -190,17 +190,17 @@ export function MobileAppHeroBg() {
           speed={24}
           direction="alternate"
           parallax={0.5}
-          spotlight={0.6}
-          dim={0.45}
-          fade={0.55}
+          spotlight={0.65}
+          dim={0.22}
+          fade={0.4}
           theme={isLight ? "light" : "dark"}
-          tileColor={isLight ? "#ffffff" : "#15151a"}
-          textColor={isLight ? "#1e293b" : "#e2e8f0"}
+          tileColor={isLight ? "#f3f1fb" : "#1c1c25"}
+          textColor={isLight ? "#1e293b" : "#f1f5f9"}
         />
       </div>
 
       {/* Center readability veil & seamless bottom dissolve into page background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#faf8ff]/65 via-[#faf8ff]/45 to-[#faf8ff] dark:from-[#0b0b0c]/65 dark:via-[#0b0b0c]/45 dark:to-[#0b0b0c]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#faf8ff]/42 via-[#faf8ff]/26 to-[#faf8ff] dark:from-[#0b0b0c]/45 dark:via-[#0b0b0c]/26 dark:to-[#0b0b0c]" />
     </div>
   );
 }

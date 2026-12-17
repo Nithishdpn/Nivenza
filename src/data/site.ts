@@ -16,10 +16,8 @@ export const SITE_CONFIG = {
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/#services" },
-  { label: "Technology", href: "/#technology-services" },
   { label: "Company", href: "/Company" },
   { label: "Work", href: "/work" },
-  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/Contact" },
 ] as const;
 
