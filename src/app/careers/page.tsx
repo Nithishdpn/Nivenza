@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import openingsJson from "@/data/careers-openings.json";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { HomeSpotlightCard } from "@/components/home/HomeSpotlightCard";
 import { CareersOpeningsSection } from "@/components/careers/CareersOpeningsSection";
 
@@ -48,6 +50,37 @@ const breadcrumbSchema = {
     },
   ],
 };
+
+const activeJobs = (openingsJson.openings ?? []).filter((job) => job.active !== false);
+
+const jobPostingSchemas = activeJobs.map((job) => ({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: job.role,
+  description: job.description,
+  identifier: {
+    "@type": "PropertyValue",
+    name: "PJN Technologies",
+    value: job.id,
+  },
+  datePosted: job.postedDate,
+  employmentType: job.employmentType.replace("-", "_").toUpperCase(),
+  hiringOrganization: {
+    "@type": "Organization",
+    name: "PJN Technologies",
+    sameAs: SITE_URL,
+  },
+  jobLocationType: job.location.toLowerCase().includes("remote") ? "TELECOMMUTE" : undefined,
+  jobLocation: job.location.toLowerCase().includes("remote")
+    ? undefined
+    : {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: job.location.split("/")[0].trim(),
+        },
+      },
+}));
 
 const WHY_WORK_WITH_US = [
   {
@@ -92,6 +125,15 @@ export default function CareersPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
+      {jobPostingSchemas.map((job) => (
+        <JsonLd key={String(job.identifier.value)} data={job} />
+      ))}
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Careers", href: "/careers" },
+        ]}
+      />
 
       {/* Hero — ReactBits Dotted Surface */}
       <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-14 pb-8 md:pt-20">

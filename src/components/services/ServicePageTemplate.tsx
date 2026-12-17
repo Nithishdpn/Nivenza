@@ -1,8 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import type { ServicePageData } from "@/data/services";
+import {
+  getAllServiceSlugs,
+  getServiceData,
+  type ServicePageData,
+} from "@/data/services";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { PROJECTS } from "@/data/projects";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { ScrollSectionReveal } from "@/components/home/ScrollSectionReveal";
 import { SoftwareEngineeringHeroBg } from "@/components/services/SoftwareEngineeringHeroBg";
@@ -21,6 +27,26 @@ interface ServicePageTemplateProps {
 
 export function ServicePageTemplate({ data }: ServicePageTemplateProps) {
   const canonicalUrl = `${SITE_URL}/${data.category}/${data.slug}`;
+  const faqs = data.offerings.slice(0, 3).map((offering) => ({
+    question: `What does ${offering.title} include?`,
+    answer: offering.description,
+  }));
+  faqs.push({
+    question: `How does PJN Technologies deliver ${data.name}?`,
+    answer: data.processSubtitle,
+  });
+  const relatedServices = getAllServiceSlugs(data.category)
+    .filter((slug) => slug !== data.slug)
+    .slice(0, 4)
+    .map((slug) => getServiceData(data.category, slug))
+    .filter((service): service is ServicePageData => service !== null);
+  const relatedProjectSlugs =
+    data.category === "marketing"
+      ? ["tantraa-events", "karunya-ram-official"]
+      : ["fergus-james-jewelry", "karunya-ram-official"];
+  const relatedProjects = PROJECTS.filter((project) =>
+    relatedProjectSlugs.includes(project.slug)
+  ).slice(0, 2);
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -75,6 +101,19 @@ export function ServicePageTemplate({ data }: ServicePageTemplateProps) {
     },
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   const isSoftwareEngineering =
     data.category === "technology" && data.slug === "software-engineering";
   const isCustomSoftware =
@@ -115,7 +154,19 @@ export function ServicePageTemplate({ data }: ServicePageTemplateProps) {
     <div className={isDataEngineering ? "relative isolate" : undefined}>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
       {isDataEngineering && <DataEngineeringHeroBg />}
+
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          {
+            name: data.category === "marketing" ? "Marketing Services" : "Technology Services",
+            href: data.category === "marketing" ? "/#marketing-services" : "/#technology-services",
+          },
+          { name: data.name, href: canonicalUrl.replace(SITE_URL, "") },
+        ]}
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden w-full">
@@ -433,6 +484,75 @@ export function ServicePageTemplate({ data }: ServicePageTemplateProps) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service-specific questions */}
+      <section className="mx-auto max-w-[1324px] px-4 pb-14 sm:px-6 lg:px-8 sm:pb-[76.8px]">
+        <div className="grid lg:grid-cols-12 gap-5">
+          <div className={`lg:col-span-7 rounded-[22px] border p-6 sm:p-8 ${cardSurface}`}>
+            <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
+              Common Questions
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-slate-950 dark:text-[#fafafa]">
+              {data.name}: What to Expect
+            </h2>
+            <div className="mt-6 space-y-5">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border-b border-slate-200/80 pb-5 last:border-0 last:pb-0 dark:border-white/[0.08]">
+                  <h3 className="text-[16px] font-medium text-slate-950 dark:text-[#fafafa]">
+                    {faq.question}
+                  </h3>
+                  <p className={`mt-2 text-[14px] leading-[1.65] ${mutedText}`}>
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className={`lg:col-span-5 rounded-[22px] border p-6 sm:p-8 ${cardSurface}`}>
+            <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
+              Related Services
+            </p>
+            <h2 className="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-slate-950 dark:text-[#fafafa]">
+              Build a Complete Solution
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {relatedServices.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/${service.category}/${service.slug}`}
+                    className="flex items-center justify-between rounded-[12px] border border-slate-200/80 px-4 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-white/[0.08] dark:text-slate-200 dark:hover:border-blue-400/50 dark:hover:text-blue-300"
+                  >
+                    {service.name}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/work"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+            >
+              Explore relevant work
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            {relatedProjects.length > 0 && (
+              <ul className="mt-4 space-y-2">
+                {relatedProjects.map((project) => (
+                  <li key={project.slug}>
+                    <Link
+                      href={`/case-study/${project.slug}`}
+                      className="text-sm text-slate-700 hover:text-blue-700 hover:underline dark:text-slate-300 dark:hover:text-blue-300"
+                    >
+                      {project.title} case study
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>

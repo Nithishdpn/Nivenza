@@ -67,11 +67,6 @@ const organizationSchema = {
     email: SITE_CONFIG.email,
     availableLanguage: ["English"],
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "28",
-  },
 };
 
 const websiteSchema = {

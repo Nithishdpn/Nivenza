@@ -6,6 +6,7 @@ import { PROJECTS } from "@/data/projects";
 import { TESTIMONIALS } from "@/data/home";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { HomeSpotlightCard } from "@/components/home/HomeSpotlightCard";
 import { ScrollSectionReveal } from "@/components/home/ScrollSectionReveal";
@@ -61,7 +62,7 @@ const collectionSchema = {
       position: idx + 1,
       name: project.title,
       description: project.description,
-      url: `${SITE_URL}/case-study?id=${project.id}`,
+      url: `${SITE_URL}/case-study/${project.slug}`,
       creator: {
         "@type": "Organization",
         name: SITE_CONFIG.name,
@@ -82,6 +83,12 @@ export default function WorkPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={collectionSchema} />
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Work", href: "/work" },
+        ]}
+      />
 
       {/* Dotted Hero Showcase */}
       <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-14 pb-8 md:pt-20">
@@ -221,7 +228,7 @@ export default function WorkPage() {
 
                 <div className="mt-4 flex items-center justify-between rounded-[14px] border border-slate-900/[0.06] bg-slate-950/[0.03] px-4 py-2.5 dark:border-white/[0.075] dark:bg-[#0b0b0c]">
                   <Link
-                    href={`/case-study?id=${project.id}`}
+                    href={`/case-study/${project.slug}`}
                     className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-purple-700 hover:underline dark:text-purple-300"
                   >
                     View Case Study

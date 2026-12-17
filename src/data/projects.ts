@@ -11,6 +11,7 @@ export interface CaseStudyDetails {
 
 export interface ProjectItem {
   id: number;
+  slug: string;
   title: string;
   category: string;
   technology: string;
@@ -24,6 +25,7 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 1,
+    slug: "fergus-james-jewelry",
     title: "Fergus James Jewelry",
     category: "Luxury E-commerce",
     technology: "Shopify",
@@ -53,6 +55,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 2,
+    slug: "tantraa-events",
     title: "Tantraa Events",
     category: "Event Management",
     technology: "WordPress",
@@ -82,6 +85,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 3,
+    slug: "karunya-ram-official",
     title: "Karunya Ram Official",
     category: "Personal Brand / Portfolio",
     technology: "Static site",
@@ -114,4 +118,8 @@ export const PROJECTS: ProjectItem[] = [
 export function getProjectById(idParam?: string | string[] | null): ProjectItem {
   const numericId = Number(Array.isArray(idParam) ? idParam[0] : idParam);
   return PROJECTS.find((p) => p.id === numericId) ?? PROJECTS[0];
+}
+
+export function getProjectBySlug(slug: string): ProjectItem | null {
+  return PROJECTS.find((project) => project.slug === slug) ?? null;
 }

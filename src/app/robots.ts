@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "/terms-and-conditions",
           "/cookie-policy",
         ],
-        disallow: ["/tests/", "/api/", "/thank-you"],
+        disallow: ["/tests/", "/api/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

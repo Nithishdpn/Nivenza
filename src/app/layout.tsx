@@ -58,6 +58,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    title: "PJN Technologies | Digital Transformation & Tech Solutions",
+    description:
+      "Leading digital transformation company offering custom technology, AI solutions, web design, and digital marketing services globally.",
+    url: SITE_URL,
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -70,6 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: "PJN Technologies | Digital Transformation & Tech Solutions",
+    description:
+      "Leading digital transformation company offering custom technology, AI solutions, web design, and digital marketing services globally.",
     images: ["/assets/logo-main.png"],
   },
 };

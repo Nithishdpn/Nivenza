@@ -252,33 +252,6 @@ export const TESTIMONIALS = [
     initials: "SR",
     isSample: false,
   },
-  {
-    quote:
-      "Their engineering and DevOps squad modernized our core API platform ahead of schedule, cutting page load times dramatically while maintaining 99.9% uptime.",
-    name: "Arjun Mehta",
-    role: "VP Engineering, FinScale Labs (Sample Card)",
-    avatar: "",
-    initials: "AM",
-    isSample: true,
-  },
-  {
-    quote:
-      "Rebuilding our SEO architecture and paid acquisition funnels gave us predictable pipeline growth and clear attribution across every channel.",
-    name: "Elena Rostova",
-    role: "Growth Director, CloudPulse (Sample Card)",
-    avatar: "",
-    initials: "ER",
-    isSample: true,
-  },
-  {
-    quote:
-      "From UX wireframes to mobile launch, PJN Technologies worked like a true product partner and delivered a fast cross-platform experience our users love.",
-    name: "David Nair",
-    role: "Product Lead, NexaHealth (Sample Card)",
-    avatar: "",
-    initials: "DN",
-    isSample: true,
-  },
 ] as const;
 
 export const FAQS = [

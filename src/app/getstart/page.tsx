@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ContactShowcase } from "@/components/forms/ContactShowcase";
 
 export const metadata: Metadata = {
@@ -57,6 +58,12 @@ export default function GetStartedPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={getStartedSchema} />
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Get Started", href: "/getstart" },
+        ]}
+      />
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-20">
         <div className="mx-auto max-w-3xl text-center mb-12">

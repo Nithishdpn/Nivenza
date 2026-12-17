@@ -3,7 +3,7 @@ import { Quote, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/home";
 
 const ROW_ONE = TESTIMONIALS;
-const ROW_TWO = [...TESTIMONIALS.slice(3), ...TESTIMONIALS.slice(0, 3)];
+const ROW_TWO = [...TESTIMONIALS, ...TESTIMONIALS];
 
 function ReviewCard({
   item,
@@ -25,20 +25,14 @@ function ReviewCard({
       <div className="relative z-10">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            {item.avatar ? (
-              <Image
-                src={item.avatar}
-                alt={isDuplicate ? "" : item.name}
-                width={44}
-                height={44}
-                loading="lazy"
-                className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-purple-200/80 dark:ring-white/15"
-              />
-            ) : (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 text-xs font-semibold text-white">
-                {item.initials}
-              </div>
-            )}
+            <Image
+              src={item.avatar}
+              alt={isDuplicate ? "" : item.name}
+              width={44}
+              height={44}
+              loading="lazy"
+              className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-purple-200/80 dark:ring-white/15"
+            />
             <div className="min-w-0">
               <p className="truncate text-[15px] font-medium text-slate-900 dark:text-[#fafafa]">
                 {item.name}
@@ -117,9 +111,9 @@ export function AnimatedTestimonials() {
                 className="flex items-stretch gap-5 pr-5"
                 aria-hidden={groupIndex === 1}
               >
-                {ROW_TWO.map((item) => (
+                {ROW_TWO.map((item, itemIndex) => (
                   <ReviewCard
-                    key={`row2-${groupIndex}-${item.name}`}
+                    key={`row2-${groupIndex}-${itemIndex}-${item.name}`}
                     item={item}
                     isDuplicate={true}
                   />

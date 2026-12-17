@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ContactShowcase } from "@/components/forms/ContactShowcase";
 import { ContactGridMotionBg } from "@/components/forms/ContactGridMotionBg";
 
@@ -60,6 +61,12 @@ export default function ContactPage() {
       <ContactGridMotionBg />
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={contactPageSchema} />
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Contact", href: "/Contact" },
+        ]}
+      />
 
       <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-20">
         <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12 rounded-[22px] border border-purple-200/70 bg-white/80 px-6 py-7 backdrop-blur-md shadow-[0_6px_24px_rgba(15,23,42,0.06)] dark:border-white/[0.075] dark:bg-[#0b0b0c]/75">

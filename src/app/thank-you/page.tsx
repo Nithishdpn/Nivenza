@@ -96,7 +96,7 @@ export default function ThankYouPage() {
       <div className="mt-8 text-sm text-slate-500 dark:text-slate-400">
         <p className="mb-2">In the meantime, explore more:</p>
         <div className="flex flex-wrap justify-center gap-5 font-medium text-blue-600 dark:text-blue-400">
-          <Link href="/case-study" className="hover:underline">
+          <Link href="/work" className="hover:underline">
             Case Studies
           </Link>
           <Link href="/Company" className="hover:underline">

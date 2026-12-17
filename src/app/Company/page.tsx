@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { CompanyLightfallBg } from "@/components/company/CompanyLightfallBg";
@@ -167,6 +168,12 @@ export default function CompanyPage() {
       <CompanyLightfallBg />
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={aboutPageSchema} />
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Company", href: "/Company" },
+        ]}
+      />
 
       {/* Hero with Company Navbar Logo + Dotted SpotlightCard Showcase */}
       <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-14 pb-12 md:pt-20 md:pb-16">
