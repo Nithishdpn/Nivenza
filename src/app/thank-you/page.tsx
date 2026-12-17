@@ -57,7 +57,7 @@ export default function ThankYouPage() {
 
       <p className="mt-2 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
         <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-        A confirmation email has been sent when configured on the mail server.
+        Please check your inbox shortly for a confirmation email from our team.
       </p>
 
       <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-2xs dark:border-white/10 dark:bg-white/[0.04]">

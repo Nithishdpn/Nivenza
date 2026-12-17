@@ -1,6 +1,15 @@
 import { z } from "zod";
 
-const PHONE_REGEX = /^[+\d\s().-]{7,25}$/;
+const NAME_ALLOWED_CHARS_REGEX = /^[\p{L}\s'’-]+$/u;
+const HAS_LETTER_REGEX = /\p{L}/u;
+const PHONE_ALLOWED_CHARS_REGEX = /^[+\d\s()-]+$/;
+const INDIAN_MOBILE_10_DIGIT_REGEX = /^[6-9]\d{9}$/;
+
+export function isValidPersonName(rawName: string): boolean {
+  const trimmed = rawName.trim();
+  if (!trimmed) return false;
+  return NAME_ALLOWED_CHARS_REGEX.test(trimmed) && HAS_LETTER_REGEX.test(trimmed);
+}
 
 export function normalizeSafeHttpUrl(rawUrl: string): string | null {
   const trimmed = rawUrl.trim();
@@ -17,11 +26,26 @@ export function normalizeSafeHttpUrl(rawUrl: string): string | null {
   }
 }
 
+export function hasAllowedPhoneCharacters(rawPhone: string): boolean {
+  const trimmed = rawPhone.trim();
+  if (!trimmed) return false;
+  if (!PHONE_ALLOWED_CHARS_REGEX.test(trimmed)) return false;
+  const plusCount = (trimmed.match(/\+/g) ?? []).length;
+  return plusCount <= 1;
+}
+
 export function isValidPhoneNumber(rawPhone: string): boolean {
   const trimmed = rawPhone.trim();
-  if (!PHONE_REGEX.test(trimmed)) return false;
+  if (!hasAllowedPhoneCharacters(trimmed)) return false;
   const digits = trimmed.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
+  if (trimmed.includes("+")) {
+    return (
+      digits.length === 12 &&
+      digits.startsWith("91") &&
+      INDIAN_MOBILE_10_DIGIT_REGEX.test(digits.slice(2))
+    );
+  }
+  return INDIAN_MOBILE_10_DIGIT_REGEX.test(digits);
 }
 
 export const contactPayloadSchema = z
@@ -33,13 +57,21 @@ export const contactPayloadSchema = z
       .string()
       .trim()
       .min(1, "First name is required")
-      .max(80, "First name is too long"),
+      .max(80, "First name is too long")
+      .refine(
+        isValidPersonName,
+        "First name can only contain letters, spaces, apostrophes, and hyphens."
+      ),
     lastName: z
       .string()
       .trim()
       .max(80, "Last name is too long")
       .optional()
-      .default(""),
+      .default("")
+      .refine(
+        (val) => !val || isValidPersonName(val),
+        "Last name can only contain letters, spaces, apostrophes, and hyphens."
+      ),
     email: z
       .string()
       .trim()
@@ -77,8 +109,14 @@ export const contactPayloadSchema = z
       .default(""),
     // Honeypot anti-spam field (must remain empty for humans)
     website: z.string().max(200).optional().default(""),
+    idempotencyKey: z.string().trim().max(128).optional().default(""),
   })
   .superRefine((data, ctx) => {
+    const phoneMessage =
+      "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.";
+    const phoneCharsMessage =
+      "Phone number can only contain digits, +, parentheses, hyphens, and spaces.";
+
     if (data.inquiryType === "contact" || data.inquiryType === "getstart") {
       if (!data.phone.trim()) {
         ctx.addIssue({
@@ -86,18 +124,40 @@ export const contactPayloadSchema = z
           path: ["phone"],
           message: "Phone number is required.",
         });
+      } else if (!hasAllowedPhoneCharacters(data.phone)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["phone"],
+          message: phoneCharsMessage,
+        });
       } else if (!isValidPhoneNumber(data.phone)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["phone"],
-          message: "Please enter a valid phone number.",
+          message: phoneMessage,
         });
       }
-    } else if (data.phone.trim() && !isValidPhoneNumber(data.phone)) {
+    } else if (data.phone.trim()) {
+      if (!hasAllowedPhoneCharacters(data.phone)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["phone"],
+          message: phoneCharsMessage,
+        });
+      } else if (!isValidPhoneNumber(data.phone)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["phone"],
+          message: phoneMessage,
+        });
+      }
+    }
+
+    if (data.inquiryType === "careers" && !data.position.trim()) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        path: ["phone"],
-        message: "Please enter a valid phone number.",
+        path: ["position"],
+        message: "Please select a position.",
       });
     }
 
@@ -113,6 +173,21 @@ export const contactPayloadSchema = z
     }
   });
 
+export type ValidationFieldErrors = Record<string, string>;
+
+export function extractZodFieldErrors(
+  error: z.ZodError
+): ValidationFieldErrors {
+  const fieldErrors: ValidationFieldErrors = {};
+  for (const issue of error.issues) {
+    const key = issue.path[0];
+    if (typeof key === "string" && !fieldErrors[key]) {
+      fieldErrors[key] = issue.message;
+    }
+  }
+  return fieldErrors;
+}
+
 export type ContactPayload = z.infer<typeof contactPayloadSchema>;
 
 export const consultPayloadSchema = z.object({
@@ -123,6 +198,7 @@ export const consultPayloadSchema = z.object({
     .email("Please enter a valid email address")
     .max(160, "Email is too long"),
   website: z.string().max(200).optional().default(""),
+  idempotencyKey: z.string().trim().max(128).optional().default(""),
 });
 
 export type InquiryType = ContactPayload["inquiryType"];

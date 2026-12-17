@@ -77,20 +77,31 @@ export function ContactShowcase({
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 mb-7">
-            {CLIENT_LOGO_IDS.map((num) => (
-              <div
-                key={num}
-                className="flex h-12 items-center justify-center rounded-[12px] border border-slate-200/90 bg-white/95 px-2 py-1.5 shadow-2xs transition-colors hover:border-purple-300 dark:border-white/[0.08] dark:bg-[#151517] dark:hover:border-white/[0.16]"
-              >
-                <Image
-                  src={`/assets/clients_contact/${num}.png`}
-                  alt={`PJN Technologies client ${num}`}
-                  width={90}
-                  height={36}
-                  className="h-7 w-auto max-w-full object-contain dark:brightness-110"
-                />
-              </div>
-            ))}
+            {CLIENT_LOGO_IDS.map((num) => {
+              const isInvesto = num === 2;
+              const isTrinity = num === 10;
+              const tileClass = isInvesto
+                ? "border-slate-800/90 bg-slate-900 hover:border-purple-400/70 dark:border-white/[0.08] dark:bg-[#151517] dark:hover:border-white/[0.16]"
+                : "border-slate-200/90 bg-white/95 hover:border-purple-300 dark:border-white/[0.08] dark:bg-[#151517] dark:hover:border-white/[0.16]";
+              const imgClass = isTrinity
+                ? "h-7 w-auto max-w-full object-contain contrast-[1.35] brightness-[0.82] saturate-125 dark:contrast-100 dark:brightness-110 dark:saturate-100"
+                : "h-7 w-auto max-w-full object-contain dark:brightness-110";
+
+              return (
+                <div
+                  key={num}
+                  className={`flex h-12 items-center justify-center rounded-[12px] border px-2 py-1.5 shadow-2xs transition-colors ${tileClass}`}
+                >
+                  <Image
+                    src={`/assets/clients_contact/${num}.png`}
+                    alt={`PJN Technologies client ${num}`}
+                    width={90}
+                    height={36}
+                    className={imgClass}
+                  />
+                </div>
+              );
+            })}
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 border-t border-slate-200/80 dark:border-white/[0.08] pt-5">

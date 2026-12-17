@@ -330,14 +330,26 @@ export function Navbar() {
         ? "bg-white/85 backdrop-blur-xl shadow-xs dark:bg-[#05070e]/85"
         : "bg-white/75 backdrop-blur-lg dark:bg-[#05070e]/75";
 
+  const desktopSurfaceClass =
+    isHome && !scrolled
+      ? "bg-transparent"
+      : scrolled
+        ? "bg-[#faf8ff]/90 backdrop-blur-xl border-b border-slate-900/[0.06] shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)] dark:bg-[#0b0b0c]/90 dark:border-white/[0.08] dark:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.55)]"
+        : "bg-[#faf8ff]/80 backdrop-blur-md border-b border-slate-900/[0.05] dark:bg-[#0b0b0c]/80 dark:border-white/[0.06]";
+
   return (
-    <header className={`${positionClass} z-50 w-full pointer-events-none`}>
+    <header className={`${positionClass} z-[60] isolate w-full pointer-events-none`}>
       {/* Desktop (>= lg): Floating Apple-inspired Liquid Glass Capsule */}
-      <div className="hidden lg:block mx-auto max-w-6xl px-6 lg:px-8 pt-4 pb-2">
-        <div
-          data-scrolled={scrolled ? "true" : "false"}
-          className="liquid-glass-capsule pointer-events-auto flex h-[60px] items-center justify-between gap-3 rounded-full px-4"
-        >
+      <div
+        className={`hidden lg:block w-full transition-[background-color,border-color,box-shadow] duration-300 ${
+          isHome && !scrolled ? "" : "pointer-events-auto"
+        } ${desktopSurfaceClass}`}
+      >
+        <div className="mx-auto max-w-6xl px-6 lg:px-8 pt-3.5 pb-2.5">
+          <div
+            data-scrolled={scrolled || !isHome ? "true" : "false"}
+            className="liquid-glass-capsule pointer-events-auto flex h-[60px] items-center justify-between gap-3 rounded-full px-4"
+          >
           {/* Left: Brand Logo */}
           <div className="relative z-10 flex items-center pl-1.5">
             <BrandLogo className="h-8 w-auto" priority />
@@ -361,7 +373,7 @@ export function Navbar() {
                   transform: `translate3d(${hoverPillStyle.x}px, 0, 0)`,
                   width: `${hoverPillStyle.w}px`,
                 }}
-                className={`liquid-glass-hover-pill pointer-events-none absolute top-1 bottom-1 left-0 rounded-full transition-[transform,width,opacity] duration-200 ease-out ${
+                className={`liquid-glass-hover-pill pointer-events-none absolute top-1 bottom-1 left-0 z-[1] rounded-full transition-[transform,width,opacity] duration-200 ease-out ${
                   hoverPillStyle.visible ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -371,7 +383,7 @@ export function Navbar() {
                 ref={desktopPillRef}
                 data-active-nav-pill="true"
                 aria-hidden="true"
-                className={`liquid-glass-pill pointer-events-none absolute top-1 bottom-1 left-0 rounded-full transition-opacity duration-200 ${
+                className={`liquid-glass-pill pointer-events-none absolute top-1 bottom-1 left-0 z-[2] rounded-full transition-opacity duration-200 ${
                   activePillVisible ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -422,6 +434,7 @@ export function Navbar() {
               />
             </Link>
           </div>
+        </div>
         </div>
       </div>
 

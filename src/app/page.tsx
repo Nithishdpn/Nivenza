@@ -60,7 +60,11 @@ const organizationSchema = {
   description:
     "Leading digital marketing and technology solutions company empowering organizations with modern digital strategy, engineering, and design.",
   foundingDate: "2020",
-  sameAs: [SITE_CONFIG.social.linkedin, SITE_CONFIG.social.instagram],
+  sameAs: [
+    SITE_CONFIG.social.linkedin,
+    SITE_CONFIG.social.github,
+    SITE_CONFIG.social.instagram,
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Business Inquiries",

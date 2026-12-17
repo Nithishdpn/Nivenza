@@ -2,6 +2,7 @@ import { after, NextResponse, type NextRequest } from "next/server";
 import {
   consultPayloadSchema,
   contactPayloadSchema,
+  extractZodFieldErrors,
   normalizeSafeHttpUrl,
   type LeadRecord,
 } from "@/lib/validation/contact";
@@ -10,32 +11,35 @@ import {
   sendContactEmail,
 } from "@/lib/email/send-contact-email";
 import { logLeadToSheet, SheetConfigError } from "@/lib/sheets/log-to-sheet";
+import {
+  RateLimitBackendError,
+  acquireSubmissionLocks,
+  buildRateLimitHeaders,
+  checkIpAbuseLimit,
+  consumeFormSubmissionQuota,
+  releaseSubmissionLocks,
+} from "@/lib/rate-limit/contact-rate-limit";
 
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const MAX_REQUESTS_PER_WINDOW = 5;
-const requestLog = new Map<string, number[]>();
+function extractClientIp(request: NextRequest): string {
+  const vercelForwarded = request.headers
+    .get("x-vercel-forwarded-for")
+    ?.split(",")[0]
+    ?.trim();
+  if (vercelForwarded) return vercelForwarded;
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  // Prune stale IPs periodically to prevent unbounded memory growth
-  if (requestLog.size > 500) {
-    for (const [key, times] of requestLog.entries()) {
-      const fresh = times.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-      if (fresh.length === 0) requestLog.delete(key);
-      else requestLog.set(key, fresh);
-    }
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const parts = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (parts.length > 0) return parts[0];
   }
 
-  const timestamps = (requestLog.get(ip) ?? []).filter(
-    (t) => now - t < RATE_LIMIT_WINDOW_MS
-  );
-  if (timestamps.length >= MAX_REQUESTS_PER_WINDOW) {
-    requestLog.set(ip, timestamps);
-    return true;
-  }
-  timestamps.push(now);
-  requestLog.set(ip, timestamps);
-  return false;
+  return "unknown";
 }
 
 function getSafeErrorName(reason: unknown): string {
@@ -47,19 +51,18 @@ function getSafeErrorName(reason: unknown): string {
 
 export async function POST(request: NextRequest) {
   try {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      request.headers.get("x-real-ip") ||
-      "unknown";
+    const ip = extractClientIp(request);
 
-    if (isRateLimited(ip)) {
+    // Pre-validation distributed abuse guard protects against raw request floods without penalizing normal typo retries
+    const abuseCheck = await checkIpAbuseLimit(ip);
+    if (abuseCheck.limited) {
       return NextResponse.json(
         {
           ok: false,
           error:
             "Too many requests. Please wait a few minutes before submitting again.",
         },
-        { status: 429 }
+        { status: 429, headers: buildRateLimitHeaders(abuseCheck) }
       );
     }
 
@@ -85,21 +88,25 @@ export async function POST(request: NextRequest) {
     }
 
     let lead: LeadRecord;
+    let idempotencyKey = "";
 
     if (body.inquiryType === "consult") {
       const parsed = consultPayloadSchema.safeParse(body);
       if (!parsed.success) {
+        const fieldErrors = extractZodFieldErrors(parsed.error);
         return NextResponse.json(
           {
             ok: false,
             error:
               parsed.error.issues[0]?.message ||
               "Please enter a valid email address.",
+            fieldErrors,
           },
           { status: 400 }
         );
       }
 
+      idempotencyKey = parsed.data.idempotencyKey;
       lead = {
         timestamp: new Date().toISOString(),
         inquiryType: "consult",
@@ -115,12 +122,14 @@ export async function POST(request: NextRequest) {
     } else {
       const parsed = contactPayloadSchema.safeParse(body);
       if (!parsed.success) {
+        const fieldErrors = extractZodFieldErrors(parsed.error);
         return NextResponse.json(
           {
             ok: false,
             error:
               parsed.error.issues[0]?.message ||
               "Please check the required fields and try again.",
+            fieldErrors,
           },
           { status: 400 }
         );
@@ -130,6 +139,7 @@ export async function POST(request: NextRequest) {
         ? normalizeSafeHttpUrl(parsed.data.portfolioUrl) || ""
         : "";
 
+      idempotencyKey = parsed.data.idempotencyKey;
       lead = {
         timestamp: new Date().toISOString(),
         inquiryType: parsed.data.inquiryType,
@@ -142,6 +152,33 @@ export async function POST(request: NextRequest) {
         portfolioUrl: safePortfolioUrl,
         message: parsed.data.message,
       };
+    }
+
+    // Atomic distributed idempotency & duplicate-payload locks prevent concurrent/repeated double sends
+    const lockHandle = await acquireSubmissionLocks(ip, idempotencyKey, lead);
+    if (!lockHandle.acquired) {
+      return NextResponse.json({ ok: true, deduplicated: true });
+    }
+
+    // Atomic per-form submission rate limit: only reached by validated, non-duplicate submissions
+    let formCheck;
+    try {
+      formCheck = await consumeFormSubmissionQuota(lead.inquiryType, ip);
+    } catch (rateErr) {
+      await releaseSubmissionLocks(lockHandle);
+      throw rateErr;
+    }
+
+    if (formCheck.limited) {
+      await releaseSubmissionLocks(lockHandle);
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Too many submissions for this form. Please wait a few minutes before submitting again.",
+        },
+        { status: 429, headers: buildRateLimitHeaders(formCheck) }
+      );
     }
 
     const emailPromise = sendContactEmail(lead);
@@ -177,6 +214,7 @@ export async function POST(request: NextRequest) {
       await Promise.any([emailPromise, sheetPromise]);
       return NextResponse.json({ ok: true });
     } catch {
+      await releaseSubmissionLocks(lockHandle);
       const { emailResult, sheetResult } = await inspectResults();
 
       const bothUnconfigured =
@@ -206,6 +244,17 @@ export async function POST(request: NextRequest) {
       );
     }
   } catch (err) {
+    if (err instanceof RateLimitBackendError) {
+      console.error("Distributed rate limiter unavailable:", err.name);
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Submission protection service is temporarily unavailable. Please try again shortly or email contact@pjntech.com.",
+        },
+        { status: 503 }
+      );
+    }
     console.error("Unexpected contact API error:", getSafeErrorName(err));
     return NextResponse.json(
       {

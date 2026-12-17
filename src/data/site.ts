@@ -8,8 +8,9 @@ export const SITE_CONFIG = {
   gtmId: "GTM-ML6HPB84",
   googleVerification: "_I-Erxl0arLIgNR8a0AIf0EZZ-3HaV2N9cbflsBYlW8",
   social: {
-    linkedin: "https://www.linkedin.com/company/pjntech/about/",
-    instagram: "https://www.instagram.com/pjntech/",
+    linkedin: "https://www.linkedin.com/company/pjntech",
+    github: "https://github.com/pjntech",
+    instagram: "https://www.instagram.com/pjntech_official/",
   },
 } as const;
 
