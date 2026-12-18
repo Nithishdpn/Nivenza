@@ -43,7 +43,7 @@ export function SoftwareEngineeringHeroBg() {
       </div>
 
       {/* Readability scrim & seamless bottom dissolve into page background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#faf8ff]/40 via-[#faf8ff]/25 to-[#faf8ff] dark:from-[#0b0b0c]/45 dark:via-[#0b0b0c]/20 dark:to-[#0b0b0c]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#faf8ff]/15 via-[#faf8ff]/10 to-[#faf8ff] dark:from-transparent dark:via-[#0b0b0c]/15 dark:to-[#0b0b0c]" />
     </div>
   );
 }

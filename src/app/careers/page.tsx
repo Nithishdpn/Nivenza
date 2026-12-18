@@ -136,7 +136,7 @@ export default function CareersPage() {
       />
 
       {/* Hero — ReactBits Dotted Surface */}
-      <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-14 pb-8 md:pt-20">
+      <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-24 pb-8 md:pt-28">
         <div className="reactbits-dot-surface relative overflow-hidden rounded-[22px] border border-purple-200/70 bg-white/80 px-6 py-12 sm:px-10 sm:py-16 text-center shadow-[0_8px_32px_rgba(15,23,42,0.06)] dark:border-transparent dark:bg-[#0b0b0c] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075)]">
           <div
             aria-hidden="true"

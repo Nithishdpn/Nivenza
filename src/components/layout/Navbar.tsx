@@ -319,35 +319,24 @@ export function Navbar() {
     }
   };
 
-  const positionClass = isHome
-    ? "fixed top-0 inset-x-0"
-    : "sticky top-0";
+  const positionClass = "fixed top-0 inset-x-0";
 
   const mobileSurfaceClass =
-    isHome && !scrolled && !mobileOpen
+    !scrolled && !mobileOpen
       ? "bg-transparent"
       : scrolled || mobileOpen
         ? "bg-white/85 backdrop-blur-xl shadow-xs dark:bg-[#05070e]/85"
         : "bg-white/75 backdrop-blur-lg dark:bg-[#05070e]/75";
 
-  const desktopSurfaceClass =
-    isHome && !scrolled
-      ? "bg-transparent"
-      : scrolled
-        ? "bg-[#faf8ff]/90 backdrop-blur-xl border-b border-slate-900/[0.06] shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)] dark:bg-[#0b0b0c]/90 dark:border-white/[0.08] dark:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.55)]"
-        : "bg-[#faf8ff]/80 backdrop-blur-md border-b border-slate-900/[0.05] dark:bg-[#0b0b0c]/80 dark:border-white/[0.06]";
+  const desktopSurfaceClass = "bg-transparent";
 
   return (
     <header className={`${positionClass} z-[60] isolate w-full pointer-events-none`}>
       {/* Desktop (>= lg): Floating Apple-inspired Liquid Glass Capsule */}
-      <div
-        className={`hidden lg:block w-full transition-[background-color,border-color,box-shadow] duration-300 ${
-          isHome && !scrolled ? "" : "pointer-events-auto"
-        } ${desktopSurfaceClass}`}
-      >
+      <div className={`hidden lg:block w-full ${desktopSurfaceClass}`}>
         <div className="mx-auto max-w-6xl px-6 lg:px-8 pt-3.5 pb-2.5">
           <div
-            data-scrolled={scrolled || !isHome ? "true" : "false"}
+            data-scrolled={scrolled ? "true" : "false"}
             className="liquid-glass-capsule pointer-events-auto flex h-[60px] items-center justify-between gap-3 rounded-full px-4"
           >
           {/* Left: Brand Logo */}

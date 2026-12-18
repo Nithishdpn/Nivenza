@@ -41,7 +41,7 @@ export function CaseStudyDetail({ project }: { project: ProjectItem }) {
           { name: project.title, href: `/case-study/${project.slug}` },
         ]}
       />
-      <article className="mx-auto max-w-[1324px] px-4 pb-20 pt-8 sm:px-6 lg:px-8 md:pt-12 space-y-8">
+      <article className="mx-auto max-w-[1324px] px-4 pb-20 pt-24 sm:px-6 lg:px-8 md:pt-28 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/work"

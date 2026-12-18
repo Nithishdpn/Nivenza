@@ -65,7 +65,7 @@ export default function GetStartedPage() {
         ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-20">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-24 pb-20 md:pt-28">
         <div className="mx-auto max-w-3xl text-center mb-12">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
             Start Your Project

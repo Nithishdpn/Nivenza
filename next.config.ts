@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "encrypted-tbn0.gstatic.com" },
+      { protocol: "https", hostname: "media.licdn.com" },
+      {
+        protocol: "https",
+        hostname: "likecard-space.fra1.cdn.digitaloceanspaces.com",
+      },
+    ],
   },
   async redirects() {
     return [

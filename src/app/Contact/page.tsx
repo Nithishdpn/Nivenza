@@ -68,7 +68,7 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-20">
+      <section className="mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 pt-24 pb-20 md:pt-28">
         <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12 rounded-[22px] border border-purple-200/70 bg-white/80 px-6 py-7 backdrop-blur-md shadow-[0_6px_24px_rgba(15,23,42,0.06)] dark:border-white/[0.075] dark:bg-[#0b0b0c]/75">
           <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
             Get in Touch

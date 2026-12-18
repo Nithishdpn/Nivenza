@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { COMPANY_METRICS } from "@/data/home";
+import { FEATURED_PROJECTS } from "@/data/projects";
+import { ProjectCard } from "@/components/work/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { HeroDotGridBackground } from "@/components/home/HeroDotGridBackground";
+import { HeroSplineBackground } from "@/components/home/HeroSplineBackground";
 import { HeroTypingEffect } from "@/components/home/HeroTypingEffect";
 import { PartnerHexagonCluster } from "@/components/home/PartnerHexagonCluster";
 import { LazyTechGlobe } from "@/components/home/LazyTechGlobe";
@@ -154,7 +156,7 @@ export default function HomePage() {
         id="home"
         className="relative flex min-h-[88vh] sm:min-h-[94vh] items-center justify-center overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24"
       >
-        <HeroDotGridBackground />
+        <HeroSplineBackground />
 
         <div className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 text-center">
           <div className="mb-6 sm:mb-7 flex justify-center">
@@ -360,6 +362,46 @@ export default function HomePage() {
           <ScrollMarketingShowcase />
         </div>
       </section>
+
+        {/* Featured Projects — Compact showcase immediately after Marketing Services */}
+        <section
+          id="featured-projects"
+          className="relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 py-14 sm:py-[78px]"
+        >
+          <ScrollSectionReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-purple-600 dark:text-[#a4a4ab]">
+                Selected Work
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.07] text-slate-900 dark:text-[#fafafa]">
+                Featured{" "}
+                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
+                  Projects
+                </span>
+              </h2>
+              <p className="mt-3 max-w-xl text-base text-slate-600 dark:text-slate-400">
+                A curated selection of production platforms, commerce builds,
+                and enterprise software shipped for our clients.
+              </p>
+            </div>
+            <Link
+              href="/work"
+              className="liquid-glass-cta-secondary group inline-flex shrink-0 items-center justify-center gap-2 self-start sm:self-auto rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.97]"
+            >
+              View All Projects
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </ScrollSectionReveal>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {FEATURED_PROJECTS.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx} />
+            ))}
+          </div>
+        </section>
 
         {/* Client Reviews — ReactBits-inspired 2-row moving people review wall */}
         <section

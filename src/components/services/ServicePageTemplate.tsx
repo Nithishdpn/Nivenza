@@ -193,8 +193,8 @@ export function ServicePageTemplate({ data }: ServicePageTemplateProps) {
         <div
           className={`relative z-10 mx-auto max-w-[1324px] px-4 sm:px-6 lg:px-8 text-center ${
             hasHeroBg || isDataEngineering
-              ? "pt-20 pb-20 md:pt-28 md:pb-24"
-              : "pt-16 pb-14 md:pt-20"
+              ? "pt-24 pb-20 md:pt-28 md:pb-24"
+              : "pt-24 pb-14 md:pt-28"
           }`}
         >
           <h1 className="text-[38px] sm:text-[50px] lg:text-[58px] font-medium tracking-[-0.042em] leading-[1.06] text-balance text-slate-950 dark:text-[#fafafa]">
