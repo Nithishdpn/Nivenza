@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface PillMetrics {
   x: number;
@@ -403,8 +404,10 @@ export function Navbar() {
             </div>
           </nav>
 
-          {/* Right: Get Started CTA */}
+          {/* Right: Theme Toggle & Get Started CTA */}
           <div className="relative z-10 flex items-center gap-2">
+            <ThemeToggle />
+
             <Link
               href="/getstart"
               className={`group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13.5px] font-medium transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
@@ -433,6 +436,8 @@ export function Navbar() {
             <BrandLogo className="h-8 w-auto" priority />
 
             <div className="flex items-center gap-2.5">
+              <ThemeToggle />
+
               <Link
                 href="/getstart"
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-xs transition-all hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
